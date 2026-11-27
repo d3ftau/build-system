@@ -239,3 +239,7 @@ on any machine. Greg: *"it's a one second job to select the correct drive on
 the new machine. Putting it on the stick just creates more work if the
 current machine truly dies"*. "No hands" turned a one-off human choice into
 code that blocks the case it was meant for.
+
+## Deal-hunter evidence (2026-11-27)
+
+The worth-it check ran, but it called about 1,000 lines for "a few purchases a year" proportionate because "Greg asked for them": it judged who asked, not what the code produced. Now `checkpoint.md` step 6 weighs each thing received on what it produced (`035`), and `~/.claude/CLAUDE.md` says to state an over-build plainly before defending it.

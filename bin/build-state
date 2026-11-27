@@ -145,6 +145,27 @@ def plan_tasks(plan: str) -> list[dict]:
     return tasks
 
 
+def missing_checkpoint(plan: str) -> str | None:
+    """The finished phase just before the next task's, when it has no /checkpoint line.
+
+    Only in plans that use /checkpoint lines, and only until the next phase starts: a re-plan
+    that drops a phase's line is the case this catches (deal-hunter's Phase 2).
+    """
+    tasks = plan_tasks(plan)
+    if not any(t["checkpoint"] for t in tasks):
+        return None
+    nxt = next((i for i, t in enumerate(tasks) if not t["done"]), None)
+    if nxt is None or tasks[nxt]["checkpoint"]:
+        return None
+    phase = tasks[nxt]["phase"]
+    if any(t["done"] for t in tasks if t["phase"] == phase):
+        return None
+    before = [t for t in tasks[:nxt] if t["phase"] != phase]
+    if not before or any(t["checkpoint"] for t in tasks if t["phase"] == before[-1]["phase"]):
+        return None
+    return before[-1]["phase"] or "the previous phase"
+
+
 def plan_progress(plan: str) -> tuple[int, int, str | None]:
     tasks = plan_tasks(plan)
     done = sum(1 for t in tasks if t["done"])
@@ -474,13 +495,13 @@ def assess(root: Path) -> Report:
     if assumed and (built or plan is not None):
         # Too late to keep them out of the plan, but each is still a decision never made.
         warnings.append(f"SPEC.md still has {assumed} [ASSUMED] tag{'s' if assumed != 1 else ''}"
-                        " nobody ruled on. Keep (remove the tag) or cut each one.")
+                        " nobody ruled on. Keep (quote the answer, or mark it [ASSUMED, kept]) or cut each one.")
     elif assumed:
         return Report(
             stage="spec",
             headline=f"The spec has {assumed} [ASSUMED] item{'s' if assumed != 1 else ''} waiting for you.",
             detail=[
-                "Each one is something you didn't say. Keep it (remove the tag)"
+                "Each one is something you didn't say. Keep it (quote your answer, or mark it [ASSUMED, kept])"
                 " or cut it before the plan is written.",
             ],
             command_note="Rule on them in SPEC.md, then /plan.",
@@ -498,6 +519,19 @@ def assess(root: Path) -> Report:
 
     project = project_root(root)
     deployed = deployments(project)
+
+    if not built and plan and (phase := missing_checkpoint(plan)):
+        return Report(
+            stage="checkpoint",
+            headline=f"{phase} finished without a checkpoint. Check it before the next phase starts.",
+            detail=[f"PLAN.md has no /checkpoint line for {phase}, so nothing has checked it."],
+            command="/checkpoint",
+            command_note=(
+                f"Add `- [ ] /checkpoint — {phase}` as the last line of that phase in PLAN.md,"
+                " then run /checkpoint in a brand-new `claude` session in this directory."
+            ),
+            warnings=warnings,
+        )
 
     if not built and next_task and next_task.lstrip("→ ").startswith("/checkpoint"):
         return Report(

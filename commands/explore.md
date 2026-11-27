@@ -52,6 +52,10 @@ Go and look: current feature pages, API docs, pricing tiers, changelogs.
 - Reachable by API, or UI only? This usually decides the architecture.
 - What does the cheapest usable tier really allow?
 - What does the real data contain?
+- For a site or API the build will hit on a schedule: one load proves it can
+  be reached, not that it will put up with the schedule. Note how existing
+  tools read it and at what rate. Whether it tolerates ours stays a BET until
+  the first scheduled run.
 
 Mark every finding **documented** or **observed working**. Never write "no X
 can do Y" without evidence — concluding a category can't do something
@@ -68,9 +72,11 @@ the verdict isn't allowed yet: run the generic one first.
 ## 4. Claims about model judgment
 
 List anything resting on a model reliably classifying text, detecting intent,
-or scoring relevance. No looking settles these — they're always BETs. For
-each, name the smallest real test, and try to break the claim against one
-unflattering example first.
+or scoring relevance. It's a BET only if some result would change the design:
+a cheaper model, a stronger fallback, plain code, or no feature. Name that
+decision, then the smallest real test, and try to break the claim against one
+unflattering example first. If no result would change anything, write it as
+**untested** in one line and move on: my verdicts on real output judge it.
 
 ## 5. Stop and give me the short list
 

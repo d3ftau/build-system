@@ -1,6 +1,6 @@
 # Enhancement: model-judgment tests are designed even when no result could change the build
 
-**Status: OPEN** (recorded 2026-11-09, deal-hunter Build 1 /build, T1). Greg: *"There's been
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-09, deal-hunter Build 1 /build, T1). Greg: *"There's been
 multiple times where you've designed test after test of LLM performance. It's only relevant for
 using cheap models - otherwise you're just scoring your own ability which is a waste of tokens."*
 And on T1's match test: *"Don't judge it at all. Its the best model I'm going to use and it's better

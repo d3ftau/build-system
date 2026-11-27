@@ -1,6 +1,6 @@
 # Enhancement: the spec and plan become changelogs, so no document says what the app does now
 
-**Status: OPEN** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). On ARCHITECTURE.md (26 Nov) Greg
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). On ARCHITECTURE.md (26 Nov) Greg
 called it *"absolute garbage"*: he was finding the app's flows only when they failed.
 
 ## What happened

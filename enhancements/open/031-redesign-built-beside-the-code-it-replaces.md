@@ -1,6 +1,6 @@
 # Enhancement: a core redesign is built beside the code it replaces
 
-**Status: OPEN** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). Greg, after Phase 2: *"The store
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). Greg, after Phase 2: *"The store
 lookup step is painful. Google shopping does this instantly. I feel like we are trying too hard as usual"*.
 
 ## What happened

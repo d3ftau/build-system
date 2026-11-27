@@ -44,3 +44,7 @@ enough?"*
 - `commands/discovery.md` and `commands/explore.md` as of `819fbab`, compared
   side by side in this session.
 - Related: `010` (OSS as its own search), `020` (searching the framing, not the job).
+
+## Deal-hunter evidence (2026-11-27)
+
+Can't tell yet: deal-hunter's /discovery ran the morning the fix landed (fix 01:47, first commit 03:24 on 2026-11-09) and its DISCOVERY.md has no Existing tools section. The next new project checks it.

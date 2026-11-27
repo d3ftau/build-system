@@ -1,6 +1,6 @@
 # Enhancement: the agent's defaults harden into rules that read as the user's
 
-**Status: OPEN** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). Greg, on a /plan default later
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). Greg, on a /plan default later
 called agreed: *"Why did we decide not to include? I don't recall that at all"*.
 
 ## What happened

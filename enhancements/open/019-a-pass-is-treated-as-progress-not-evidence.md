@@ -1,6 +1,6 @@
 # Enhancement: "End to end early" is applied to a build that has to work first time, and a pass is treated as progress banked
 
-**Status: OPEN** (recorded 2026-11-03). Greg: *"The stupid testing order is by
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-03). Greg: *"The stupid testing order is by
 far the biggest one - you did incredibly intensive and long running tests only
 to go and change things after they passed. We need to get to the heart of how
 this happened rather than just writing rules around it."*
@@ -125,3 +125,7 @@ nobody listed"* are covered, and can be dropped from 018's open list.
   planned (a re-plan without it gets **re-plan**).
 
 Still open: seeing it work on a real build whose run happens once.
+
+## Deal-hunter evidence (2026-11-27)
+
+`not covered:` was written 57 times and nothing made anyone close a gap. Now a gap only a live run can settle is the phase's last check, and /checkpoint waits for it (`028`, `build.md`, `checkpoint.md`).

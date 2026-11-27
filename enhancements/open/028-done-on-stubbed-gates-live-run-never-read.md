@@ -1,6 +1,6 @@
 # Enhancement: a task is "done" on a stubbed gate while its own log says the live path is untested, and nobody reads the first live run
 
-**Status: OPEN** (recorded 2026-11-24, deal-hunter Build 1, Phase 7 /checkpoint). Greg: *"This is a huge number of
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-24, deal-hunter Build 1, Phase 7 /checkpoint). Greg: *"This is a huge number of
 fixes. There are no builds finishing without requiring a number of fixes, what are we doing wrong?"* and, on the
 candidate fixes below: *"All excellent suggestions but mostly absolute common sense. I'm building with Opus here so
 I'm surprised it's making such poor decisions."*

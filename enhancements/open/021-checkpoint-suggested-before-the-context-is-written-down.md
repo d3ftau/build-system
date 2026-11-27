@@ -108,3 +108,7 @@ or learned in chat but never written down.
 - `commands/build.md` lines 22–23 and 103: the two places /checkpoint is suggested.
 - Related: `001` (the system trusts its own prose), `020` (the user noticed what
   the process should have).
+
+## Deal-hunter evidence (2026-11-27)
+
+The write-down ran at 5 of 7 phase ends, but it added dated quotes to SPEC each time, which is how SPEC became a changelog (`030`). Now it rewrites the line it changes and sends the history to BUILD-LOG.md (`build.md`).

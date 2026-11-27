@@ -2,7 +2,8 @@ This runs in a brand-new session. If this conversation has history above this
 message, stop and tell me to start a fresh one — the point is a reader who
 didn't build it and hasn't inherited its assumptions.
 
-Read PLAN.md, SPEC.md and CLAUDE.md, and BUILD-LOG.md and DESIGN.md if they exist.
+Read BRIEF.md, PLAN.md, SPEC.md and CLAUDE.md, and BUILD-LOG.md, CHECKPOINT.md
+and DESIGN.md if they exist.
 A build started before 2026-10-11 has no BUILD-LOG.md; its decisions are in the
 plan's and spec's own notes, and you read those instead.
 The phase being checked is everything above the first unticked `/checkpoint`
@@ -20,7 +21,10 @@ for me, not on production polish.
    output has a measurable quality and no threshold was set, measure it anyway
    and say what number you'd consider failing. Show samples, including the
    worst ones. A rate of "returned something" is not a rate of "returned the
-   right thing".
+   right thing". If a live run /build's log says the phase waits for hasn't
+   happened yet, stop and tell me when to come back. Once there's a week of
+   data, measure how fast each input in SPEC.md's Interfaces really changes,
+   against the cadence set for it.
 
 2. **Read the code fresh.** Review this phase's diff (`git log` and
    `git diff` from the previous checkpoint) as a reviewer who didn't write
@@ -37,26 +41,43 @@ for me, not on production polish.
    them. Each decision of mine quoted in BUILD-LOG.md should show in SPEC.md
    where it applies; a SPEC.md that still says otherwise is a finding. So is
    a `U` item (not tested for real) from /build's report that is still
-   untested.
+   untested. List the `[ASSUMED, kept]` rules that shaped what I got this phase, for
+   me to confirm or strike. Many rulings that changed what I see in one phase
+   is itself a finding: the spec is thin there.
+   Then count what came in outside the gates: FRs added since SPEC.md's first
+   commit that serve no line of BRIEF.md; commits since the previous checkpoint
+   whose message starts with no task id; open files in
+   `~/projects/build-system/enhancements/open/` about this project. Each is a
+   finding.
 
 4. **Patterns no task decided.** Shapes several tasks share — where work
    happens, what gets trusted, how failure is handled. Decided anywhere, or
-   inherited task to task? Would you choose it starting fresh?
+   inherited task to task? Would you choose it starting fresh? Findings that
+   share one cause become one design task, not several fixes.
 
 5. **Is the rest of the plan still true?** For each remaining task, does it
    still rest on decisions that hold? Which earlier passes does it rely on,
    and has anything they ran on changed since? If the real run happens once,
    does the plan still end with the full rehearsal on frozen code? A plan or
    re-plan without it is **re-plan**. Check CLAUDE.md's hard rules for
-   anything added mid-build by the agent rather than by me.
+   anything added mid-build by the agent rather than by me. Then read SPEC.md
+   cold: from it alone, say what runs. Anything the code or log contradicts,
+   and any line telling history rather than what's true now, is a decision.
    If this phase redesigned the build's core approach, re-run /explore's
    existence search (domain and generic, commercial and open source) with the
    new understanding of the job. A redesign often lands on something that
    already exists.
 
-6. **Is it still worth it?** A challenge, every checkpoint, to what's built
-   and what's still to come, limited to the expensive automation: the pieces
-   that brought a new secret, permission, cross-machine link, mode or
+6. **Is it still worth it?** A challenge, every checkpoint, in two parts.
+   First, each thing I receive — each kind of message, page, file or alert,
+   and anything switched off rather than removed: what it actually produced
+   for me since the previous checkpoint, and its time against BRIEF.md's By
+   hand. Each gets keep, cut or next build. That I asked for it is no reason
+   to keep it; what it produced is. If CHECKPOINT.md's history shows two
+   fix-first verdicts in a row, or a fix count that isn't falling, judge the
+   whole build against BRIEF.md here, not just this phase.
+   Then what's built and still to come, limited to the expensive
+   automation: the pieces that brought a new secret, permission, cross-machine link, mode or
    rehearsal rig, or that exist to fix a problem another piece created.
    Ordinary code isn't weighed. For each, the effort it has taken and will
    take (building, testing, upkeep, and the problems it caused that needed
@@ -70,7 +91,8 @@ for me, not on production polish.
 7. **Can a person use what exists?** Re-run PLAN.md's human surface table
    against the code as it is now. If this phase was meant to end deployed,
    check it's running, comes back after a restart, and that a failed run
-   would reach me.
+   would reach me. Read each message I get, word for word, against the FR
+   that asked for it.
 
 ## The report
 
@@ -103,7 +125,9 @@ change the plan's shape, say so in the verdict, not after.
 
 **Detail goes in a file.** Write the full evidence (measurements, samples,
 worst cases, the code review, rulings, what wasn't checked) to `CHECKPOINT.md`
-in the project, replacing the previous one, and commit it. Organise it under
+in the project, replacing the previous one, and commit it. Its top is a
+history table carried over from the previous one, a row per checkpoint
+(phase, verdict, number of fixes), with this one added. Organise it under
 the same labels so "more on D2" has one place to look. Send it to me with
 SendUserFile if that tool is available. The chat message holds only the
 verdict and the items.

@@ -1,6 +1,6 @@
 # Enhancement: "Rehearsed" is claimed for something other than what runs, and the done check measures parity instead of purpose
 
-**Status: OPEN** (recorded 2026-11-02). Greg: *"This build has been a disaster and will have a lot of learnings."*
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-02). Greg: *"This build has been a disaster and will have a lot of learnings."*
 
 ## Where this came from
 

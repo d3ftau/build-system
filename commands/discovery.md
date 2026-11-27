@@ -43,8 +43,11 @@ Four things to hold onto as we talk:
 No specs, no code, no file structure. Just thinking — until the conversation
 reaches a real stopping point.
 
-When it does — the actual problem is named, and the one-build-or-several
-question is answered — write DISCOVERY.md: the reframe, the threads that got
+When it does — the actual problem is named as a decision I make ("buy now or
+wait", "is my backup good"), and the one-build-or-several question is
+answered — write DISCOVERY.md. It opens with **The decision**: the one
+decision this helps me make, one sentence, in my words. Then the reframe, the
+threads that got
 pushed on and how each resolved (including ones that didn't survive), and
 where it landed. Record the reasoning, not a transcript. This is what /brief
 reads instead of this conversation, which won't exist for it. Include an

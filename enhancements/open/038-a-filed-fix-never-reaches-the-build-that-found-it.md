@@ -1,6 +1,6 @@
 # Enhancement: a fix filed mid-build never reaches the build that found it
 
-**Status: OPEN** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). Greg's theory: *"Not enough
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). Greg's theory: *"Not enough
 asking - how would a person do this, what process are we recreating"*. That had been filed as `026` 18 days
 earlier.
 

@@ -1,6 +1,6 @@
 # Enhancement: each checkpoint judges its phase alone, so a run of bad verdicts never adds up
 
-**Status: OPEN** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). Greg, 24 Nov: *"There are no
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-27, deal-hunter Build 1, whole-build review). Greg, 24 Nov: *"There are no
 builds finishing without requiring a number of fixes, what are we doing wrong?"*
 
 ## What happened

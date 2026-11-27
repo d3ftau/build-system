@@ -21,6 +21,13 @@ happens in a case nobody named, what a message says, what gets kept or thrown
 away. Ask them with AskUserQuestion: one question each, your recommended
 answer first, marked "(Recommended)", and each question readable on its own.
 At most 4 questions a call; ask the rest in later calls. Wait for the answers.
+Ask too for anything I have to do that needs nothing built — an account, a
+sign-in, hardware — so it's done before /build starts, not a stop halfway.
+
+**New scope is a question, not a task.** Anything BRIEF.md doesn't ask for —
+a feature, a kind of output, a job widened — is asked, with "next build"
+(ROADMAP.md) recommended. "This build" means BRIEF.md's paragraph and Done
+line are rewritten first, then SPEC.md.
 
 Leave off anything technical with a sensible default — library choice, file
 layout, config names, lint rules. /build decides those and reports them; you
@@ -31,11 +38,13 @@ and ordinary code (a function, a script, a check) is never weighed. The test
 fires only on a piece that brings a new secret, permission, cross-machine
 link, mode or rehearsal rig, or that exists to fix a problem another piece
 created. That last one is the clearest warning: a chain of fixes for the
-automation's own problems. For each piece that fires, one line: the effort
+automation's own problems. It also fires on work that runs once per item
+(each product, page or post): count it as items × requests or model calls
+each, against the daily budgets in SPEC.md's Interfaces. For each piece that fires, one line: the effort
 to build and keep it, against what it saves me over its life (the manual
 step's length times how often it happens) or the mistakes it prevents. If
 the saving doesn't clearly win, it's a survey question for me with that line,
-not a task. Nothing fires, nothing to say.
+not a task, with "don't build it" as an option and the smallest recommended. Nothing fires, nothing to say.
 
 ## 2. Write PLAN.md
 
@@ -45,9 +54,13 @@ First line: `# PLAN — <build name from BRIEF.md>`.
 - **An invalidating BET goes first**, proved by the smallest possible slice of
   real code with everything around it faked. Never sequence a build so an
   invalidating answer arrives late.
-- **Then one real path, end to end, as early as possible.** The single
-  simplest case the app exists to handle, real at every stage, from real input
-  to real output, even if it handles that case badly. Narrow means fewer cases,
+- **Then the quickest real path to an answer for the decision** DISCOVERY.md
+  names, as early as possible: the single simplest case, real at every stage,
+  from real input to real output, even if it handles that case badly. It ends
+  with a `⏸ STOP`: is this answer accurate enough to act on, and quicker than
+  BRIEF.md's By hand? Before it go the cheap, independent things that path
+  needs — caches, seed data, sign-ins, cleanup — so they don't slow the first
+  run I see. Narrow means fewer cases,
   not pretend data: a pipeline running on stubbed responses proves only the
   wiring. Fake a stage only when the real thing is genuinely unavailable yet,
   and say which task makes it real.
@@ -69,20 +82,30 @@ First line: `# PLAN — <build name from BRIEF.md>`.
   services, then all routes).
 - **One unknown per task.** A new API, library or pattern each get their own
   task.
+- **Re-planning over code that exists** (a redesign, or a checkpoint said
+  re-plan): the redesign gets its /checkpoint first. Then start from what
+  exists — each module, table, job and timer marked keep or remove. Removing
+  is the first task; its check is that those things are gone. Keep every
+  /checkpoint line that hasn't run, ahead of any new task.
 - **The last task** writes README.md (what it is, how to run it, where data
   lives, what to back up) and brings CLAUDE.md and SPEC.md in line with what
   was actually built.
 
 **Phases.** Group tasks into phases, each ending with its own checkbox line
-`- [ ] /checkpoint — <phase name>`, roughly every 8–12 tasks and always after
-anything later tasks depend on for quality.
+`- [ ] /checkpoint — <phase name>`: right after the first live run of anything
+new, at most about 6 tasks, and always after anything later tasks depend on
+for quality.
+
+**My answers** from step 1 go in PLAN.md under `## Answers`, each quoted. A
+later answer replaces the one it changes, never sits beside it.
 
 **Each task** is a checkbox line, `- [ ] **T3 — <what it delivers>.**`, then:
 - the files it creates or changes
 - the FR(s) it satisfies
 - **Fails if:** only when its output has a measurable quality (a match rate,
   an accuracy) — the number, measured on real data, below which it isn't good
-  enough to build on
+  enough to build on. Never on a model's accuracy unless EXPLORE.md names the
+  decision the result feeds
 - **`⏸ STOP`** on the checkbox line itself, only when the task carries a
   decision that step 1 couldn't settle because it needs something the build
   hasn't produced yet (seeing real output first, say), or proves an
@@ -90,6 +113,8 @@ anything later tasks depend on for quality.
 
 ## 3. Then, after the tasks
 
+- **The map** from SPEC.md's Shape, first in what you show me: one line per
+  part with its per-run counts, so I see what will run before the tasks.
 - **Human surface check** — a short table. Every FR: which task builds the
   part a person touches, or "server-only" and why that's enough. Every table
   holding a person's data: which task gives a way in that isn't SQL. Any empty

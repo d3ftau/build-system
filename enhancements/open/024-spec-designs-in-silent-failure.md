@@ -1,6 +1,6 @@
 # Enhancement: /spec designs in silent failure: invented thresholds hold back failure notices, filed as harmless assumptions
 
-**Status: OPEN** (recorded 2026-11-09, deal-hunter Build 1 /spec). Greg: *"Designing
+**Status: OPEN (fix written 2026-11-27, unverified)** (recorded 2026-11-09, deal-hunter Build 1 /spec). Greg: *"Designing
 a spec that lets something fail 3 times then silently removes it completely is
 borderline insane and we need to stop it happening again in case I don't catch it."*
 

@@ -144,7 +144,8 @@ already exists — searched, as two separate searches (commercial and
 open source), in my words and with the topic taken out — and what I already
 run that does part of it. That's the broad search; it writes its searches
 into DISCOVERY.md so `/explore` extends them rather than repeating (`023`). It works out
-whether this is one build or several. Skip it when I can already describe
+whether this is one build or several, and names the problem as the decision it
+helps me make ("buy now or wait"), which opens DISCOVERY.md (`026`). Skip it when I can already describe
 "done" in one sentence.
 
 It records who originated each requirement. A requirement the agent argued me
@@ -153,11 +154,14 @@ difference once it's lost.
 
 ### `/brief`
 
-Up to four targeted questions, one at a time, plus two that are always asked:
-**what's the smallest version I'd actually use**, and **who looks at this and
-what should using it feel like.** Scope only grows on its way to the brief,
-and if nobody asks about the experience, the first screen built becomes the
-design. The stakes aren't asked — they're fixed (personal).
+Up to four targeted questions, one at a time, plus three that are always asked:
+**what's the smallest version I'd actually use**, **who looks at this and
+what should using it feel like**, and **how do I do this by hand today.**
+Scope only grows on its way to the brief, and if nobody asks about the
+experience, the first screen built becomes the design. For the by-hand one I
+do the job once and say each step and how long it took; the tool has to beat
+that time (`026`: a build spent 30 minutes on an answer Google shows in two
+seconds, and nothing compared them). The stakes aren't asked — they're fixed (personal).
 
 The brief ends with a **Later** list (wanted, not now) and a **Never** list
 (rejected). Cutting to the smallest version is what makes a project several
@@ -188,6 +192,12 @@ The failure this exists to prevent: asserting that a whole product category
 can't do something standard, and inventing a subsystem to route around a
 limitation that never existed (see the worked example below).
 
+A claim about how well a model judges something is a BET only if some result
+would change the design (a cheaper model, a fallback, plain code, no feature);
+otherwise it's labelled untested and left to my verdicts on real output
+(`025`). And loading a site once proves it can be reached, not that it will
+put up with the schedule (`033`).
+
 ### `/spec`
 
 Picks the shape and writes the contract. Usually there's one obvious shape on
@@ -203,10 +213,14 @@ past about a dozen FRs has to say why (`011`). Requirements are
 names. Any FR where a person does something names the screen it happens on —
 a row in a database is observable and nobody can use it.
 
-**One mark: `[ASSUMED]`** on anything I didn't say. A document is never a
-source — "DESIGN.md says so" is the agent's own writing. Obvious defaults
-aren't marked. At the end, every `[ASSUMED]` item is listed for me to keep
-(the tag comes off) or cut. That's what's left of the old five-tag provenance
+**One mark: `[ASSUMED]`** on anything I didn't say. Every rule, number, limit
+and cadence either quotes me or carries it; a number is never an obvious
+default, and keeps my units (`036`). A document is never a source —
+"DESIGN.md says so" is the agent's own writing. At the end, every `[ASSUMED]`
+item is listed with what I'd see if it's wrong, for me to keep or cut. One I
+keep through its own question takes my answer as its quote; one kept in the
+"keep all" bundle becomes `[ASSUMED, kept]`, a default `/build` may still
+question. That's what's left of the old five-tag provenance
 system and `/audit`: the one useful thing they did was stop a phantom
 requirement becoming a schema.
 
@@ -217,20 +231,32 @@ the spec's wording. This is the part of the old `/audit` that earned its
 place — fashion-bot's one useful finding (dedupe ignoring size) came from
 exactly this question.
 
+Three sections carry most of the weight downstream. **Shape** ends with a map
+of what runs, one line per part with its requests, model calls and messages
+per run. **Interfaces** gives each outside system (and me, as the one getting
+messages) its pattern: how fast what we read changes, the cadence that follows,
+requests per day and at what hours, one budget per site, and whether a person
+would do exactly that every day (`033`). **When it breaks** tells me about a
+failure the first time; delaying or hiding a notice needs my words (`024`).
+SPEC.md says what's true now: a change rewrites the line, and its history goes
+to BUILD-LOG.md (`030`).
 ### `/plan`
 
 Run with `claude --permission-mode plan` — plan mode can't edit files.
 
 It asks first: **every decision the build will force that changes what I get
-or see**, in one numbered list with a recommended answer each, so I can reply
-"defaults". This is what used to happen one task at a time inside `/slice`;
+or see**, as a survey with a recommended answer each, plus anything I have to
+do that needs nothing built (a sign-in, an account), and anything BRIEF.md
+doesn't ask for, with "next build" recommended. This is what used to happen one task at a time inside `/slice`;
 asking it all up front is what lets `/build` run without stopping.
 Technical choices with sensible defaults aren't asked — `/build` makes them
 and logs them.
 
 Then `PLAN.md`. **The order is the point.** An invalidating bet is proved
-first with the smallest real slice of code. Then one real path end to end as
-early as possible — the simplest case, real at every stage, narrow not fake.
+first with the smallest real slice of code. Then the quickest real path to an
+answer for the decision DISCOVERY.md names — the simplest case, real at every
+stage, narrow not fake — ending with a stop where I judge whether the answer
+is accurate enough (`026`).
 That's for builds that evolve. When the real run happens once (a migration,
 a cutover), the early run is only a probe, and the full rehearsal is the last
 task, on frozen code: an early pass goes stale with every change after it
@@ -242,7 +268,10 @@ brings the docs in line with what was built. That's where `/deploy` and
 `/complete` went: steps that ran after "done" never ran.
 
 Tasks are checkboxes grouped into phases, each ending in
-`- [ ] /checkpoint — <phase>`. A task carries **Fails if** only when its
+`- [ ] /checkpoint — <phase>` right after the first live run of anything new,
+and at most about six tasks (`028`). A re-plan starts from what exists, each
+piece marked keep or remove, removal first, and never drops a checkpoint that
+hasn't run (`031`). A task carries **Fails if** only when its
 output has a measurable quality, and **`⏸ STOP`** only when it holds a
 decision that can't be settled until the build produces something. Most plans
 have no stops.
@@ -260,24 +289,32 @@ builds were the ones I got out of the way of".
 
 It stops only at a `⏸ STOP` task, for something destructive,
 security-sensitive or outside the project, after two failed attempts at the
-same problem, or when the plan is too wrong to guess past. Everything else it
+same problem, when the plan is too wrong to guess past, for new scope
+(including what I ask for in chat; `029`), or when an outside system refuses
+us. Everything else it
 decides and logs in `BUILD-LOG.md` as
 `Ruling: what — why — what it costs if wrong`. A ruling that changes what I
 see takes the smallest option and is logged as a "decision that changes
 experience", listed first in the report. Each pass is logged with what it
-didn't cover, and goes stale when later work touches what it ran on. The log is
-also its memory across context compaction.
+didn't cover, and goes stale when later work touches what it ran on. A gap
+only a live run can close makes that run the phase's last check: the phase
+isn't done until its output has been read (`028`). A ruling can change an
+`[ASSUMED, kept]` default, never a rule quoting me. The log is also its memory
+across context compaction.
 
 Per task: watch a new test fail first; never a model call for enumerable
 rules; evidence has to test the claim itself (a bug is real only if reality
 can produce it, an invented test input is a finding, test the reverse of
-every state change); tick, commit, log.
+every state change); tick, commit, log. A reader is built from a saved copy of the exact input it
+will get; a new kind of message to me runs into the log once before it sends.
 
 The phase ends by writing down what was decided in chat (`021`), so clearing
 the window for `/checkpoint` loses nothing. Then comes a **report written for
-learning**, built for a phone (`022`): what I can do now and how to see it,
-every ruling (each asked keep-or-change in a survey), what isn't tested for
-real, and one or two things worth understanding. Being involved taught me a
+learning**, built for a phone (`022`): real output first, worst example
+included, then what I can do now and which of the brief's Done items work,
+the rulings that change what I see (each beside a before/after sample and asked
+one at a time; `034`), what isn't tested for real, and one or two things worth
+understanding. Being involved taught me a
 lot; this keeps that without making me the bottleneck.
 
 ### `/checkpoint` — fresh session
@@ -294,6 +331,15 @@ first, or re-plan; I decide. The report is built for a phone (`022`): every
 finding is labelled as a fix, a decision, a later task or a note, in plain
 words. The evidence goes in `CHECKPOINT.md`, and the decisions come as a tap-to-answer
 survey.
+
+It also judges the whole build, not just the phase (`035`). Each thing I
+receive is weighed on what it actually produced and its time against the
+brief's By hand line, then kept, cut or moved to the next build; being asked
+for is no reason to keep it. `CHECKPOINT.md` carries a history of verdicts, and
+two fix-first verdicts in a row, or a fix count that isn't falling, means the
+whole build is weighed against the brief. It counts what came in outside the
+gates (FRs no brief line asks for, commits with no task, open enhancements
+about the project) and reads SPEC.md cold to check it says what runs now.
 
 ### `/stuck`
 
@@ -328,6 +374,9 @@ step:
   `DESIGN.md` from the old pipeline is listed in `docs` but isn't a step.
 - **`[ASSUMED]` gates the plan.** Unruled items stop a project at the spec
   stage until there's a PLAN.md; after that they're a warning.
+  `[ASSUMED, kept]` is ruled on and doesn't count.
+- **A finished phase with no `/checkpoint` line** shows as checkpoint due
+  before the next phase starts, in plans that use checkpoint lines (`031`).
 - **Built means every FR in SPEC.md is ticked.** PLAN.md's ticks decide it
   only when the spec has no FRs. Built is done; a missing README is a warning.
 - **Deployed** is any of: a compose file, a systemd unit or crontab line that

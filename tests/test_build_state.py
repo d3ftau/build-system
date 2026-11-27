@@ -145,9 +145,27 @@ class Pipeline(unittest.TestCase):
         s = self.r.state()
         self.assertEqual(s["stage"], "done")
         self.assertTrue(any("1 [ASSUMED] tag nobody ruled on" in w for w in s["warnings"]))
-        # Reverse: rule on it (tag removed) and the warning goes.
+        # Reverse: rule on it (tag removed, or kept as a default) and the warning goes.
         self.r.write("SPEC.md", SPEC.format(a="x", b="x") + "\nretry count\n")
         self.assertFalse(any("[ASSUMED]" in w for w in self.r.state()["warnings"]))
+        self.r.write("SPEC.md", SPEC.format(a="x", b="x") + "\n[ASSUMED, kept] retry count\n")
+        self.assertFalse(any("nobody ruled on" in w for w in self.r.state()["warnings"]))
+
+    def test_finished_phase_without_checkpoint_line_gates_the_next(self):
+        p1 = "## Phase 1\n- [x] **T1 — a**\n- [x] /checkpoint — Phase 1\n## Phase 2\n- [x] **T2 — b**\n"
+        p3 = "## Phase 3\n- [ ] **T3 — c**\n- [ ] /checkpoint — Phase 3\n"
+        self.r.write("SPEC.md", SPEC.format(a=" ", b=" "))
+        self.r.write("PLAN.md", p1 + p3)
+        self.r.commit()
+        s = self.r.state()
+        self.assertEqual(s["stage"], "checkpoint")
+        self.assertIn("Phase 2", s["headline"])
+        # Reverse: give Phase 2 its line, ticked, and the build carries on.
+        self.r.write("PLAN.md", p1 + "- [x] /checkpoint — Phase 2\n" + p3)
+        self.assertEqual(self.r.state()["stage"], "build")
+        # A plan with no /checkpoint lines at all (an older plan) is never gated.
+        self.r.write("PLAN.md", "## Phase 1\n- [x] **T1 — a**\n## Phase 2\n- [ ] **T2 — b**\n")
+        self.assertEqual(self.r.state()["stage"], "build")
 
 
 class Quickie(unittest.TestCase):

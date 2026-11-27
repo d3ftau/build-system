@@ -15,7 +15,7 @@ asking the next. Use AskUserQuestion where the answer has options you can
 name, with your best guess first; open questions can stay in text. Cover only what isn't already answered: what "done" looks
 like concretely, what data it needs and where that comes from, and the one or
 two ways it could go wrong that I'd actually care about. Ask up to four —
-fewer if discovery already covered some — plus the two below, which are
+fewer if discovery already covered some — plus the three below, which are
 always asked.
 
 **One question is always asked, however settled it looks: what's the smallest
@@ -31,10 +31,16 @@ it feel like?** Every screen, message or notification a person sees, and the
 look of it. If nobody asks, the first screen built becomes the design by
 default. "Nothing — it runs unattended" is a real answer; write it down as one.
 
+**A third is always asked: how do I do this by hand today?** If there's a way,
+ask me to do it once and tell you each step, how long it took, what I looked
+at, and which step failed or cost most. That map goes in BRIEF.md as **By
+hand**. The Done line names the step the tool replaces, and the tool has to
+beat that time. No by-hand way (a game, something new)? One line saying so.
+
 Do not suggest solutions or write any code. When you have what you need,
-write BRIEF.md: plain markdown, under 250 words, with a first line naming the
+write BRIEF.md: plain markdown, under 300 words, with a first line naming the
 build ("# BRIEF — Build 1: <name>" when there's a roadmap), a "Who sees it"
-line, and two lists:
+line, the By hand map, and two lists:
 
 - **Later** — things I want, just not in this build.
 - **Never** — things considered and rejected, each with a few words on why.
