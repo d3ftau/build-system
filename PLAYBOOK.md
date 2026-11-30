@@ -113,7 +113,8 @@ never committed.
 | When something won't give | `/stuck` | — |
 | **Or, for something small: all of it in one go** | `/oneshot` | `README.md` (To do + Design), `BUILD-LOG.md` |
 
-Commit each document once it's settled.
+Commit each document once it's settled. `/spec`, `/plan` and each
+`/checkpoint` end with the audit (below), which keeps `AUDIT.md`.
 
 ### `/oneshot` — the whole thing, one session, one approval
 
@@ -221,8 +222,7 @@ item is listed with what I'd see if it's wrong, for me to keep or cut. One I
 keep through its own question takes my answer as its quote; one kept in the
 "keep all" bundle becomes `[ASSUMED, kept]`, a default `/build` may still
 question. That's what's left of the old five-tag provenance
-system and `/audit`: the one useful thing they did was stop a phantom
-requirement becoming a schema.
+system: it makes a phantom requirement visible before it becomes a schema.
 
 It ends with **what would bite me**: the five situations most likely to go
 wrong in real use, each walked through the spec to see what actually happens
@@ -340,6 +340,21 @@ two fix-first verdicts in a row, or a fix count that isn't falling, means the
 whole build is weighed against the brief. It counts what came in outside the
 gates (FRs no brief line asks for, commits with no task, open enhancements
 about the project) and reads SPEC.md cold to check it says what runs now.
+
+### The audit — end of `/spec`, `/plan` and each `/checkpoint`
+
+Everything else in the pipeline asks whether I'd be happy with less. The
+audit asks whether there's a good idea here being done the wrong way, and
+whether what I'll get is worth the effort. A subagent with none of the
+conversations (`commands/audit.md`) reads every document, the build log and
+its own earlier reports, searches for a better way itself, and says **no
+objection**, **a better way** (named concretely) or **don't build this**.
+Cutting scope isn't its job. It runs at all three because a convoluted idea
+often only shows once the spec, the plan or the build log spells it out
+(`039`). The session that ran it shows its report word for word, first, and
+asks about every finding, even ones it disagrees with. Its reports and my
+answers go in `AUDIT.md`, so it doesn't raise what I've already overruled
+unless something has changed.
 
 ### `/stuck`
 
@@ -471,9 +486,10 @@ review of the spec found "must handle multiple households" — not in the
 brief. It had grown out of one passing line, "my partner should get it too",
 into a household data model, a settings screen and per-household scheduling,
 for a feature that needed one more chat ID in an environment variable. Struck
-in two minutes while it was still a sentence. This is what the `[ASSUMED]`
-mark exists for: anything I didn't say is visible, and I rule on it before the
-plan.
+in two minutes while it was still a sentence. It was caught by the old `/audit`
+reading the spec cold, not by the session that wrote it (`039`). The
+`[ASSUMED]` mark makes such a line visible; a reader who isn't attached to it
+is what questions it.
 
 ## Worked example: the nag that didn't need building
 

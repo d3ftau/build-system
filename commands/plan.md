@@ -113,8 +113,9 @@ later answer replaces the one it changes, never sits beside it.
 
 ## 3. Then, after the tasks
 
-- **The map** from SPEC.md's Shape, first in what you show me: one line per
-  part with its per-run counts, so I see what will run before the tasks.
+- **The map** from SPEC.md's Shape, first in what you show me after the
+  audit: one line per part with its per-run counts, so I see what will run
+  before the tasks.
 - **Human surface check** — a short table. Every FR: which task builds the
   part a person touches, or "server-only" and why that's enough. Every table
   holding a person's data: which task gives a way in that isn't SQL. Any empty
@@ -123,3 +124,9 @@ later answer replaces the one it changes, never sits beside it.
   covers it.
 - **Anything in the spec that's ambiguous or that you'd do differently**,
   stated plainly.
+
+## 4. The audit, before you show me
+
+Run the audit as `~/.claude/commands/audit.md`'s "Launching it" says. Its
+report comes first in what you show me. Record it in AUDIT.md when you write
+PLAN.md.

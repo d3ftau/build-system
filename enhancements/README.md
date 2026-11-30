@@ -66,6 +66,7 @@ guidance aimed at the user rather than the agent, which the playbook owns.
 | [036](open/036-agent-defaults-harden-into-the-users-rules.md) | The agent's defaults harden into rules that read as the user's (003's provenance fix binds only upstream, in discovery, brief and roadmap) | OPEN (fix written 2026-11-27, unverified) | `spec.md`, `plan.md`, `build.md`, `checkpoint.md`, `bin/build-state` | — |
 | [037](open/033-outside-systems-proven-once-not-at-the-planned-pattern.md) | One cadence is set for every input, never from how fast each changes (deal-hunter: hourly everywhere; store prices never changed twice a day, cashback boosts lasted hours) | merged into [033](open/033-outside-systems-proven-once-not-at-the-planned-pattern.md) | see `033` | — |
 | [038](open/038-a-filed-fix-never-reaches-the-build-that-found-it.md) | A fix filed mid-build never reaches the build that found it (026 filed 9 Nov, never bound; Phases 3–7 repeated it) | OPEN (fix written 2026-11-27, unverified) | `~/.claude/CLAUDE.md` (outside this repo), `checkpoint.md` counts open enhancements | — |
+| [039](open/039-no-independent-review-before-code.md) | The pipeline only ever asks for less; nobody outside it says "good idea, wrong way". `015` cut the fresh-session `/audit`, and every later review is self-review (Greg: "it only really questions if I'd be happy with less") | OPEN (fix written 2026-11-30, unverified) | `audit.md` (new), `spec.md`, `plan.md`, `checkpoint.md` | — |
 
 ## Open items in detail
 

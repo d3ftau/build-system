@@ -132,9 +132,13 @@ the cap is what keeps this about my life with the app, not the spec's wording.
 
 ## 4. Stop and show me
 
+First run the audit as `~/.claude/commands/audit.md`'s "Launching it" says.
+Its report and questions come before everything below.
+
 Show me both files. Then in chat: the five situations as `B1`–`B5`, then
 every `[ASSUMED]` item as `A1`, `A2`…, one line each with what I'd see if
-it's wrong. Those labels are the message's only numbering. Put first the ones
+it's wrong. Those labels and the audit's `V` labels are the message's only
+numbering. Put first the ones
 touching a failure the brief names, then the real choices (an alternative I
 might prefer, or a cost that isn't small).
 

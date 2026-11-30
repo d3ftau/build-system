@@ -96,6 +96,10 @@ for me, not on production polish.
 
 ## The report
 
+Before you send it, run the audit as `~/.claude/commands/audit.md`'s
+"Launching it" says. Its report and questions come before your verdict, and
+a better-way or don't-build verdict from it is weighed in yours.
+
 Report only. Don't fix code or edit PLAN.md. I read and answer this on my
 phone, so the work above is thorough and the report is short.
 
@@ -110,7 +114,8 @@ phone, so the work above is thorough and the report is short.
   it's a decision instead.
 
 A finding that changes what I get, or what a later task needs, is never a
-note. These labels are the only numbering in the report. Sections and
+note. These labels and the audit's `V` labels are the only numbering in the
+report. Sections and
 headings carry no numbers, so a reply like "F2 skip" can't be misread.
 
 **Write each item for someone who didn't build it.** Start with what I'd
