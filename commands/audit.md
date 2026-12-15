@@ -1,6 +1,6 @@
 The review is an outside view of a build, by a fresh reader who has watched
-the process only through its documents. It runs after /discovery, after
-/roadmap, after /explore, on each phase's plan in /build, at each
+the process only through its documents. It runs after /explore, after
+/roadmap, on each phase's plan in /build, at each
 /checkpoint, and whenever scope is added, before the new work starts: creep
 that arrives after a check never gets checked. It isn't there to help get
 this built. It's there to say when the work has drifted from the goal, or
@@ -36,10 +36,11 @@ conversation, stop and say so: this needs a reader who didn't.
 
 Read GOAL.md first: its outcome, constraints and worked examples are what
 everything is judged against, not the documents written in between. Then
-read in full whichever exist: DISCOVERY.md, ROADMAP.md, EXPLORE.md, PLAN.md
+read in full whichever exist: EXPLORE.md, ROADMAP.md, PLAN.md
 (and the draft you were given), CLAUDE.md, BUILD-LOG.md, CHECKPOINT.md and
-AUDIT.md. Also `~/projects/platform/PLATFORM.md` and `~/.claude/CLAUDE.md`
-(my standing rules). Never conversations.
+AUDIT.md, and DISCOVERY.md (notes: nothing in it binds). Also
+`~/projects/platform/PLATFORM.md` and `~/.claude/CLAUDE.md` (my standing
+rules). Never conversations.
 
 Be ruthless. These documents were written by sessions that wanted to build
 it, and nothing already written or built counts in its favour. Four
@@ -63,7 +64,9 @@ questions:
   yourself, naming the job rather than the project's own framing, never from
   memory or EXPLORE.md's searches alone. Name the way: the tool, the
   commands, the shape. A convoluted plan or build log is the sign to look
-  hardest.
+  hardest. EXPLORE.md keeps Claude's pick from before my ideas came in:
+  where the shape moved off it, check the stated reason holds, or whether
+  it just folded to what I said.
 
 Cutting scope isn't your job; "do it differently" or "don't" is. **No
 objection** is a normal report and often the right one. AUDIT.md lists what

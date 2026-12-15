@@ -2,7 +2,7 @@ This runs in a brand-new session. If this conversation has history above this
 message, stop and tell me to start a fresh one — the point is a reader who
 didn't build it and hasn't inherited its assumptions.
 
-Read GOAL.md, ROADMAP.md, PLAN.md, CLAUDE.md and DISCOVERY.md, and
+Read GOAL.md, ROADMAP.md, PLAN.md, EXPLORE.md and CLAUDE.md, and
 BUILD-LOG.md and CHECKPOINT.md if they exist. Quote GOAL.md's outcome at the
 top of the report. No GOAL.md but older documents (BRIEF.md, SPEC.md)? Do
 `~/.claude/commands/roadmap.md`'s "Moving an older project over" first.
@@ -54,7 +54,9 @@ findings, and the next phase is planned from it.
    Decisions; a PLAN.md that still says otherwise is a finding. So is
    a `U` item (not tested for real) from /build's report that is still
    untested. List the decisions with you as their source that shaped what I
-   got this phase, for me to confirm or strike. Many rulings that changed what
+   got this phase, for me to confirm or strike. Any call Claude made earlier
+   (in EXPLORE.md, PLAN.md or a ruling) that this phase shows was wrong is a
+   finding, said plainly. Many rulings that changed what
    I see in one phase is itself a finding: the plan was thin there.
    Then count what came in outside the gates: tasks that serve no part of the
    phase's ROADMAP.md line; commits since the previous checkpoint
@@ -88,8 +90,8 @@ findings, and the next phase is planned from it.
 6. **Is it still worth it?** A challenge, every checkpoint, in two parts.
    First, each thing I receive — each kind of message, page, file or alert,
    and anything switched off rather than removed: what it actually produced
-   for me since the previous checkpoint, and its time against DISCOVERY.md's
-   By hand. Each gets keep, cut or next build. That I asked for it is no reason
+   for me since the previous checkpoint, and its time against what the job
+   cost me before (EXPLORE.md's yardstick). Each gets keep, cut or next build. That I asked for it is no reason
    to keep it; what it produced is. If CHECKPOINT.md's history shows two
    fix-first verdicts in a row, or a fix count that isn't falling, judge the
    whole build against GOAL.md here, not just this phase.

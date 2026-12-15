@@ -1,9 +1,10 @@
 Write or update the roadmap: the builds, and the current build split into
 phases, each ending in something I can use. $ARGUMENTS
 
-Read GOAL.md, DISCOVERY.md and ROADMAP.md (if they exist), in the current
-directory or, in a multi-build repo (`builds/build-N/`), at the repo root.
-Quote GOAL.md's outcome at the top of what you show me.
+Read GOAL.md, EXPLORE.md (the shape chosen and its `## Map`), DISCOVERY.md
+and ROADMAP.md (if they exist), in the current directory or, in a multi-build
+repo (`builds/build-N/`), at the repo root. Quote GOAL.md's outcome at the
+top of what you show me. Only GOAL.md binds; the rest are notes to test.
 
 No GOAL.md but older documents (BRIEF.md, SPEC.md, PLAN.md, ROADMAP.md)? Do
 "Moving an older project over" below first.
@@ -24,14 +25,20 @@ start a second beside it, and keep earlier builds' entries as they are.
 - `## What this is` — two sentences.
 - `## Builds` — one `### Build N — <name>` per build, the name being what I
   get in 2–5 words, not how it's built (the project dashboard shows these),
-  in the order they'd be worth having. Would each still be worth using if
-  nothing after it got built? If not, merge it forward. Don't invent builds
-  for things I didn't ask for. A roadmap with one build is fine.
+  in the order they'd be worth having. Cut them from EXPLORE.md's map: is
+  it one build, or a product with several? Build 1 is the smallest piece I'd
+  genuinely use even if nothing else got built. Would each later one still
+  be worth using if nothing after it got built? If not, merge it forward.
+  Don't invent builds for things I didn't ask for. A roadmap with one build
+  is fine, and so is saying it doesn't decompose.
 - **The current build is split into phases**, one checkbox line each:
   `- [ ] **Phase 1 — <what I can use or try at its end>.** Try it: <how,
   from my side>. Solves: E1, E3.`
+  - The phases are cut from the map: every part of it gets built by one.
+    Add to each line of EXPLORE.md's map the phase that builds it.
   - The first phase is the smallest thing I'd use or try, as early as it can
-    come. Each later one adds something I'd use or try.
+    come. An invalidating BET in EXPLORE.md goes in it, since everything
+    after rests on it. Each later one adds something I'd use or try.
   - "Solves" names the worked examples it solves for real by its end. A
     foundation phase that solves none on its own says so, and must leave
     each one solvable: a phase that hides what a later example needs has
@@ -68,8 +75,7 @@ moves over at its next stage, this one or whichever comes first:
 Run the review as `~/.claude/commands/audit.md`'s "Launching it" says. Then
 show me the roadmap. Ask the real choices (an order, a merge, a build to drop)
 with AskUserQuestion, your pick first, marked "(Recommended)". Commit it with
-AUDIT.md, and end with the next step: /explore, or /build if EXPLORE.md
-already exists.
+AUDIT.md (and EXPLORE.md's map), and end with the next step: /build.
 
 **A changed goal stops everything.** If anything I ask for doesn't fit
 GOAL.md's outcome, breaks a constraint or adds a new kind of example, stop and

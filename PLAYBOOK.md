@@ -103,9 +103,9 @@ never committed.
 
 | Step | Command | Writes |
 |---|---|---|
-| Set the goal | `/discovery` | `GOAL.md`, `DISCOVERY.md` |
-| Split it into usable chunks | `/roadmap` | `ROADMAP.md` |
-| Check reality, pick the shape | `/explore` | `EXPLORE.md` |
+| Set the goal, nothing else | `/discovery` | `GOAL.md`, `DISCOVERY.md` (notes) |
+| Design it alone, then with my ideas | `/explore` | `EXPLORE.md` (ends with the map) |
+| Cut the map into usable chunks | `/roadmap` | `ROADMAP.md` |
 | Plan the next phase, then build it | `/build` (plans in plan mode) | `PLAN.md`, project `CLAUDE.md`, code, `BUILD-LOG.md`, ticks |
 | Use it, then judge the phase | `/checkpoint` (fresh session) | a verdict, `CHECKPOINT.md` |
 | When something won't give | `/stuck` | — |
@@ -141,8 +141,17 @@ first: a new outcome or example goes back to `/discovery`, a changed
 constraint to `/explore`, which says what's built that's still worth keeping.
 No stage rewrites GOAL.md without me.
 
-Commit each document once it's settled. Every stage runs the review (below),
-which keeps `AUDIT.md`.
+**A clear goal, then Claude designs alone, then we design together** (12-15).
+A model's design collapses toward anything I've said, so the order is the
+guard. `/discovery` writes only the goal and holds my solution ideas back.
+`/explore` designs from the goal alone and writes its pick down before it
+reads them; then my ideas come in, weighed on their reasons and shut down if
+its pick is better. Only GOAL.md binds; DISCOVERY.md is notes. And Claude is a
+co-designer with a say (`~/.claude/CLAUDE.md`): it challenges me, itself and
+the plan, and says when an earlier call of its own turns out wrong.
+
+Commit each document once it's settled. Every stage after `/discovery` runs
+the review (below), which keeps `AUDIT.md`.
 
 ### `/oneshot` — the whole thing, one session, one approval
 
@@ -167,27 +176,32 @@ existing quick project adds to its list.
 
 ### `/discovery`
 
-Starts by asking for the goal, then pushes on it: reframes, the problem
-underneath, and the worked examples it must solve, taken from my life. An
-example the goal doesn't cover means the goal is wrong. It asks the by-hand
-question of the goal — I do the job once and say each step and how long it
-took; the tool has to beat that (`026`: a build spent 30 minutes on an answer
-Google shows in two seconds). Early on it asks whether this already exists —
-two separate searches, commercial and open source, in my words and with the
-topic taken out — and what I already run that does part of it. Its searches
-go into DISCOVERY.md so `/explore` extends them (`023`). It works out whether
-this is one build or several.
+A chat that ends in a goal and nothing more. It asks for the goal, then
+pushes on it: reframes, the problem underneath, and the worked examples it
+must solve, taken from my life. An example the goal doesn't cover means the
+goal is wrong. It's pushy about how: when I describe a solution it says so,
+folds the need underneath into the goal, and holds the idea back for
+`/explore`. It offers no solutions of its own, runs no tool searches and
+doesn't size the build; those come after the goal exists. Before showing me
+GOAL.md it checks that two quite different designs could both satisfy it. A
+goal that's one small job goes to `/oneshot`.
 
-It shows me GOAL.md's exact text and waits for my yes. It records who
-originated each requirement: one the agent argued me into stays visibly the
-agent's, because nothing downstream can recover the difference once it's lost.
+It shows me GOAL.md's exact text and waits for my yes. DISCOVERY.md keeps
+notes (the reframes, threads and my situation) and **Held back**, my solution
+ideas in my words; nothing in it binds. Earlier versions recorded requirements
+here, with who raised each and must or nice-to-have, and later steps turned
+that thinking into binding decisions made before anything was known. No
+review runs after it: GOAL.md is only my words.
 
 ### `/roadmap`
 
-Splits the work into builds in order, each worth using on its own (one that
-isn't merges forward), and the current build into phases as checkbox lines in
+Cuts `/explore`'s map into builds in order, each worth using on its own (one
+that isn't merges forward; Build 1 is the smallest piece I'd use if nothing
+else got built), and the current build into phases as checkbox lines in
 ROADMAP.md: `- [ ] **Phase 1 — <what I can use or try>.** Try it: <how>.
-Solves: E1.` The first phase is the smallest thing I'd use or try. Each line
+Solves: E1.` Every part of the map gets a phase, written onto the map's line.
+The first phase is the smallest thing I'd use or try, and holds any
+invalidating bet, since everything after rests on it. Each line
 names the worked examples it solves; a foundation phase must leave every
 example solvable. Later builds get a line or two. `/build` may reword,
 reorder or cut later lines from what I noticed; `/roadmap` runs again to
@@ -201,20 +215,27 @@ done tasks kept. SPEC.md and BRIEF.md stay as history.
 
 ### `/explore`
 
-The first step that touches the real world, before anything is designed.
-It starts with the platform: what's already covered, and which existing
-project already does something like this. Then it looks further — two
-separate searches, commercial and open source, starting from what
-`/discovery` already searched — and checks what each candidate actually does
-now, never from recall. A candidate that needs new stack stays in the running
-with its keep-alive cost stated.
+The first step that touches the real world, and the one that designs, best in
+a fresh session so the `/discovery` chat doesn't steer it. It lists the
+problem's hard parts (as problems, not methods) and what the job costs me
+today, the yardstick every shape must beat (`026`: a build spent 30 minutes
+on an answer Google shows in two seconds). It starts with the platform: what's
+already covered, and which existing project already does something like this.
+Then it searches for the whole job, with the topic taken out, and for help
+with each hard part (a library, an API, a dataset, a technique), commercial
+and open source separately, and checks what each candidate actually does now,
+never from recall. A candidate that needs new stack stays in the running with
+its keep-alive cost stated.
 
-Then it walks every worked example through each way still in the running; one
-that can't solve an example is out. It picks the shape (or offers me a real
-choice), and changes ROADMAP.md if what it found changes the phases. It
-ends with **the map** of that shape: one line per part, what starts it, what
-it reads, per run how many requests, model calls and messages it makes, and
-which phase builds it.
+It builds candidate shapes from what it found and walks every worked example
+through each; one that can't solve an example is out. It picks one and writes
+it down as **Claude's pick (before Greg's ideas)**. Only then does it read my
+held-back ideas and ask what else I had in mind; each is researched like any
+candidate, and where its pick is better it says so. The chosen shape says
+which parts came from whom and why. I'm asked only about choices that change
+what I get or what it costs to run. It ends with **the map** of that shape:
+one line per part, what starts it, what it reads, and per run how many
+requests, model calls and messages it makes.
 
 Findings are **CONFIRMED**, **WRONG**, **BLOCKED** (checkable, unchecked) or
 **BET** (unknowable without building). The line between the last two is the
@@ -284,7 +305,8 @@ The phase ends by writing down what was decided in chat (`021`), then a
 **report built for a phone** (`022`): real output first, worst example
 included, then what I can use or try now and exactly how, which worked
 examples it solves for real, the rulings that change what I see (`034`), and
-what isn't tested for real. Its last line tells me to use or try it, then
+what isn't tested for real, and any earlier call of Claude's the phase showed
+was wrong, said plainly. Its last line tells me to use or try it, then
 clear the window and run `/checkpoint`.
 
 ### `/checkpoint` — fresh session
@@ -307,11 +329,12 @@ phase in ROADMAP.md. Every finding is labelled as a fix, a decision, a later
 task or a note, and the decisions come as a tap-to-answer survey.
 
 It also judges the whole build (`035`). Each thing I receive is weighed on
-what it actually produced against DISCOVERY.md's By hand line, then kept, cut
+what it actually produced against what the job cost me before (EXPLORE.md's
+yardstick), then kept, cut
 or moved to the next build. Two fix-first verdicts in a row, or a fix count
 that isn't falling, means the whole build is weighed against GOAL.md.
 
-### The review — after every stage
+### The review — after every stage but the goal
 
 A subagent with none of the conversations (`commands/audit.md`) reads GOAL.md
 first, then every document, the build log and its own earlier reports. It
@@ -320,9 +343,11 @@ every constraint, and is anything treated as one I never set; does it solve
 every worked example (walked through, or run once there's code); and is there
 a simpler way that gets the same or more, searched for itself. It says **no
 objection**, **a better way** (named concretely) or **don't build this**, with
-at most three findings. Cutting scope isn't its job.
+at most three findings. Cutting scope isn't its job. Where the chosen shape
+moved off Claude's pick, it checks the reason holds rather than a fold to
+what I said.
 
-It runs after `/discovery`, `/roadmap` and `/explore`, on each phase's plan in
+It runs after `/explore` and `/roadmap`, on each phase's plan in
 `/build`, at each `/checkpoint`, and on added scope before the new work starts,
 because a convoluted idea often only shows once something spells it out
 (`039`). The session that ran it shows its report word for word, first, and

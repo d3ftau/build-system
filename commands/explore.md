@@ -1,7 +1,16 @@
-Read GOAL.md, ROADMAP.md and DISCOVERY.md. Quote GOAL.md's outcome at the
-top of what you show me. No GOAL.md but older documents? Do
-`~/.claude/commands/roadmap.md`'s "Moving an older project over" first. No
-plan and no code here.
+Read GOAL.md, and DISCOVERY.md's notes but not its `## Held back` section:
+that comes in section 7. Quote GOAL.md's outcome at the top of what you show
+me. No GOAL.md but older documents? Do `~/.claude/commands/roadmap.md`'s
+"Moving an older project over" first. No plan and no code here.
+
+**Only GOAL.md binds.** DISCOVERY.md, an older ROADMAP.md, and the /discovery
+chat if it's still in this session are notes: use what helps and test it like
+anything else. If this session holds that chat, say in one line that a fresh
+one would design more freely, and carry on unless I stop you.
+
+**You design first, then we design together.** Sections 1–6 are yours alone:
+design as if I'd said nothing about how. Your pick goes in writing before you
+read my ideas, so it exists before they can steer it.
 
 Scale the effort to the goal. A small personal app with an obvious shape
 needs a short EXPLORE.md, not a market survey.
@@ -11,12 +20,24 @@ changed), start with what's already built: each module, table, job and timer,
 and whether it still serves the new goal. Mark each keep or remove. Nothing
 counts in its favour for having been built.
 
-## 1. What do I already run?
+## 1. The hard parts
 
-Read `~/projects/platform/PLATFORM.md`. For each part of the job — getting
-data in, storing it, scheduling, browsing, notifying, any model call, the
-screen — say which shared service or convention already covers it, and which
-existing project under `~/projects` already does something like it.
+Before searching, list what has to be true for the outcome to happen, and
+what isn't known to be doable yet. Name each as a problem, not a method
+("know a birthday is coming", not "parse calendar files"). Work from the
+outcome and constraints; read the examples only to check no part is missing.
+
+Add one line on what the job costs me today: roughly how much time a week, or
+"not done at all". Ask me if nothing says. It's the yardstick every shape has
+to beat, and /checkpoint weighs what's built against it.
+
+## 2. What do I already run?
+
+Read `~/projects/platform/PLATFORM.md`. For each hard part, and each
+generic one (getting data in, storing it, scheduling, browsing, notifying,
+any model call, the screen), say which shared service or convention already
+covers it, and which existing project under `~/projects` already does
+something like it.
 
 Then ask it whole: is anything I already run, here or on another box, doing
 this entire job, even under another name? Mapping parts onto pieces hides a
@@ -26,32 +47,35 @@ This is where to start, not where to stop. The platform is the default
 because every app built on it is one less thing to keep alive, not because
 nothing better exists.
 
-## 2. What else could solve this?
+## 3. What else could solve this?
 
-If DISCOVERY.md has an **Existing tools** section, start from it: its
-searches and candidates are already done. Read its searches against the rules
-below and run only what's missing: an angle not taken, a category not
-searched, the topic-free version if every search used the goal's words, or
-anything that changed with a reframe since. Then carry its live candidates
-into section 3. With no such section, do the whole search here.
+Search, don't recall: you aren't current on what's out there. (An older
+DISCOVERY.md's **Existing tools** section is a head start, never the whole
+search.)
 
-First write the job in one sentence with the goal's domain taken out
-("research a question across many web sources and write a cited report", not
-"find the best vacuum deal"). Search both: the domain version and the generic
-one. The goal's vocabulary hides any category it doesn't use.
+**The whole job first.** Write it in one sentence with the goal's domain
+taken out ("research a question across many web sources and write a cited
+report", not "find the best vacuum deal"). Search both: the domain version
+and the generic one. The goal's vocabulary hides any category it doesn't use.
+Not building it is the best available outcome.
+
+**Then each hard part on its own.** A library, an API, a dataset, a model, a
+technique, or a piece of one of my projects can each solve one, often from
+another domain, and they're what make a build small. Each find says what it
+covers and what's left. The whole-job search comes first because searching by
+parts hides a tool that does all of them.
 
 Name the categories of tool that could carry the job, then the two or three
 leading candidates in each. Two separate searches, never one: **commercial
 products**, and **GitHub / open-source projects** (PyPI, npm, archives,
 datasets). Neither is a fallback for the other. For open source, star count
-and last-commit date are the first filter. Don't inherit DISCOVERY.md's list
-as complete.
+and last-commit date are the first filter.
 
 A candidate that needs stack the platform doesn't have stays in the running.
 Say what the new piece is and what it costs to keep alive — another container,
 another login, another thing to update — so the trade is visible, not hidden.
 
-## 3. What do they actually do now?
+## 4. What do they actually do now?
 
 Go and look: current feature pages, API docs, pricing tiers, changelogs.
 **Never answer from recall.** For each candidate that's still in the running:
@@ -77,7 +101,7 @@ A "nothing fits" verdict lists, beside it, the literal queries it rests on and
 names the most general one. If every query uses the goal's own domain words,
 the verdict isn't allowed yet: run the generic one first.
 
-## 4. Claims about model judgment
+## 5. Claims about model judgment
 
 List anything resting on a model reliably classifying text, detecting intent,
 or scoring relevance. It's a BET only if some result would change the design:
@@ -86,30 +110,43 @@ decision, then the smallest real test, and try to break the claim against one
 unflattering example first. If no result would change anything, write it as
 **untested** in one line and move on: my verdicts on real output judge it.
 
-## 5. Walk the examples, then pick the shape
+## 6. Your pick
 
-For each way still in the running (a tool, the platform, a different centre
-of gravity), walk every worked example in GOAL.md through it on paper, step
-by step from my side. One that can't solve an example is out, whatever else
-it does well. Check each against GOAL.md's constraints too; anything else
-you'd treat as one (how things run today, something you found) is context:
-say what the way would have to change and what that costs.
+Build the candidate shapes from what you found: one whole tool, or parts
+stitched together on the platform. For each, walk every worked example in
+GOAL.md through it on paper, step by step from my side. One that can't solve
+an example is out, whatever else it does well. Check each against GOAL.md's
+constraints too; anything else you'd treat as one (how things run today,
+something you found) is context: say what the way would have to change and
+what that costs. Any part using a model names the fuzzy judgment that needs
+it (`~/.claude/CLAUDE.md`).
 
-Usually one shape is obvious on the platform; say so in a line. If there's a
-real choice, give me each option in two or three lines (what it makes easy,
-what it makes hard, rough size), say which you'd pick and what would change
-your mind, and wait for me to choose. Any part using a model names the fuzzy
-judgment that needs it (`~/.claude/CLAUDE.md`).
+Pick the shape yourself. Write it into EXPLORE.md now, as `## Claude's pick
+(before Greg's ideas)`: the shape and why it beat the others. It stays as
+written, whatever happens next.
 
-If a finding changes the roadmap's phases, say how, and change ROADMAP.md
-once I agree.
+## 7. Then my ideas
 
-## 6. Stop and give me the short list
+Now read DISCOVERY.md's `## Held back`. Show me your pick in a few lines and
+ask one open question in chat: anything I had in mind that this missed? Work
+through each idea of mine that your pick doesn't already cover, with me:
+research it like any candidate (sections 3–5) and walk the examples through
+it. My idea carries weight for its reasons, not for being mine. Where your
+pick is better, say so plainly and why, and shut mine down if it deserves
+it. Switch only for a reason you can state; if the final shape is mostly
+mine, say what beat your pick.
+
+If a choice is left that changes what I'd get or what it costs to run, give
+me each option in two or three lines (what it makes easy, what it makes
+hard, rough size), your pick first and what would change your mind, and let
+me choose. How it's built is yours to decide.
+
+## 8. Stop and give me the short list
 
 Rank by consequence. Hand me only the critical few to confirm myself, each as
 a specific link or action. Then wait.
 
-## 7. Write EXPLORE.md
+## 9. Write EXPLORE.md
 
 Four verdicts:
 
@@ -127,17 +164,17 @@ that's a decision about whether to start).
 
 End with what this rules in and out: what the platform covers, candidates
 still viable with any new stack they'd add, each one eliminated with the
-finding that killed it, the shape chosen, and the walk-through of each
-example.
+finding that killed it, the shape chosen (which parts came from your pick,
+which from me, and why), and the walk-through of each example.
 
 Last, **the map** of the chosen shape, as `## Map`, the final section of
 EXPLORE.md, and shown to me with the shape: one line per part, what starts
 it, what it reads, per run how many requests, model calls and messages it
-makes, and which ROADMAP.md phase builds it. It covers the whole build, not
-just the first phase. /build plans the first phase from all of that.
+makes. It covers the whole build, not just the first phase. /roadmap cuts
+the phases from it and adds which phase builds each part.
 
 Then run the review as `~/.claude/commands/audit.md`'s "Launching it" says,
-commit, and end with the next step: /build.
+commit, and end with the next step: /roadmap.
 
 **A changed goal stops everything.** If anything I ask for doesn't fit
 GOAL.md's outcome, breaks a constraint or adds a new kind of example, stop and

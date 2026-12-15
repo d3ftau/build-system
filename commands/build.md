@@ -39,8 +39,9 @@ change until I approve.
 The phase is the first unticked one in ROADMAP.md. **Start from what I
 noticed** using or trying the last one (CHECKPOINT.md, "What Greg noticed")
 and the checkpoint's decisions. They can change this phase, reword or reorder
-the lines after it, or cut one; say what changed and why. If /checkpoint said
-fix first or re-plan, this phase is that.
+the lines after it, or cut one; say what changed and why. If what I noticed
+points somewhere worse than the plan, say so and why before planning from
+it. If /checkpoint said fix first or re-plan, this phase is that.
 
 **Proportion.** About six tasks at most, and as few as the phase needs. Size
 each task as the smallest unit with its own test that's worth checking
@@ -269,6 +270,10 @@ can't be misread.
 
 - **Real output first**: a few real samples of what I'll get (messages,
   pages, rows), including the worst one.
+- **Where you were wrong**: any earlier call of yours (in EXPLORE.md, PLAN.md
+  or a ruling) that this phase showed was wrong, said plainly, with what it
+  cost and what changed. Not patched quietly, and left out only if there's
+  none.
 - **What works now** (`W`): what I can use or try, from my side, and exactly
   how (a URL, a command, the email that'll arrive), and which worked examples
   it solves for real.

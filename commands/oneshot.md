@@ -1,7 +1,7 @@
 Build this in one go: $ARGUMENTS
 
-For something small enough that the full pipeline (/discovery → /roadmap →
-/explore → /build → /checkpoint) would be ceremony. Same rules, one session, one approval.
+For something small enough that the full pipeline (/discovery → /explore →
+/roadmap → /build → /checkpoint) would be ceremony. Same rules, one session, one approval.
 
 This is a personal app — me, maybe immediate family; a missed or wrong day
 costs little. Scale everything to that.

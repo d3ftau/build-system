@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 # Artifacts in pipeline order. Used to find the furthest one reached.
-PIPELINE = ["GOAL.md", "ROADMAP.md", "EXPLORE.md", "PLAN.md"]
+PIPELINE = ["GOAL.md", "EXPLORE.md", "ROADMAP.md", "PLAN.md"]
 # Older pipelines' documents (BRIEF.md and SPEC.md until 2026-12-15, DESIGN.md until 2026-10-11).
 # Projects partway through still have them: they show in "docs" and stand in for the steps they
 # came after, but are never asked for.
@@ -433,25 +433,15 @@ def assess(root: Path) -> Report:
         warnings.append("No GOAL.md: this project predates it. The next command drafts one"
                         " from the older documents for you to approve.")
 
-    roadmap = read(root, "ROADMAP.md")
-    if roadmap is None and not later("EXPLORE.md", "SPEC.md", "PLAN.md"):
-        return Report(
-            stage="roadmap",
-            headline="The goal is written. Next is the roadmap.",
-            detail=["It splits the work into builds, and the first build into phases, each ending"
-                    " in something you can use or try. Only the next phase gets planned in detail,"
-                    " after you've tried the last."],
-            command="/roadmap",
-            warnings=warnings,
-        )
-
+    # /explore comes before /roadmap (since 2026-12-15): /roadmap cuts the phases from its map.
+    # A ROADMAP.md with no EXPLORE.md was written in the older order, so /explore still comes next.
     explore = read(root, "EXPLORE.md")
     if explore is None and not later("SPEC.md", "PLAN.md"):
         return Report(
             stage="explore",
-            headline="The roadmap is written, but nothing has been checked against reality.",
+            headline="The goal is written. Next, /explore designs a way to reach it.",
             detail=[
-                "What the platform already covers, what the candidate tools actually do, and"
+                "What could solve each hard part, what the candidates actually do, and"
                 " whether a shape solves every worked example on paper, hasn't been established.",
             ],
             command="/explore",
@@ -474,6 +464,19 @@ def assess(root: Path) -> Report:
                 "Clear each one — either find the answer, or cut what depends"
                 " on it and say what was cut."
             ),
+            warnings=warnings,
+        )
+
+    roadmap = read(root, "ROADMAP.md")
+    # BRIEF.md stood in for the roadmap in older projects; /build moves them over.
+    if roadmap is None and not later("BRIEF.md", "SPEC.md", "PLAN.md"):
+        return Report(
+            stage="roadmap",
+            headline="The shape is chosen. Next is the roadmap.",
+            detail=["It cuts the shape's map into builds, and the first build into phases, each"
+                    " ending in something you can use or try. Only the next phase gets planned in"
+                    " detail, after you've tried the last."],
+            command="/roadmap",
             warnings=warnings,
         )
 
@@ -626,7 +629,9 @@ def facts(report: Report, root: Path) -> dict:
         "todo": readme_todo(read(project, "README.md") or "") if quickie else [],
         "deployments": deployments(project),
         # Pipeline steps passed over: an earlier doc missing while a later one exists.
-        "skipped": [n for i, n in enumerate(PIPELINE) if n not in present and any(p in present for p in PIPELINE[i + 1:])],
+        # The step the report sends you to next isn't skipped (a pre-2026-12-15 ROADMAP.md without EXPLORE.md).
+        "skipped": [n for i, n in enumerate(PIPELINE) if n not in present and n.lower() != f"{report.stage}.md"
+                    and any(p in present for p in PIPELINE[i + 1:])],
         "stage": report.stage,
         "headline": report.headline,
         "detail": report.detail,

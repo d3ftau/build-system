@@ -147,15 +147,17 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(s["stage"], "done")
         self.assertIn("Nothing deploys it", s["headline"])
 
-    def test_goal_then_roadmap_then_explore(self):
+    def test_goal_then_explore_then_roadmap(self):
         self.r.write("GOAL.md", "# GOAL\n")
         self.r.commit()
         s = self.r.state()
-        self.assertEqual((s["stage"], s["command"], s["warnings"]), ("roadmap", "/roadmap", []))
-        self.r.write("ROADMAP.md", PHASES.format(a=" ", b=" "))
-        s = self.r.state()
-        self.assertEqual((s["stage"], s["command"]), ("explore", "/explore"))
+        self.assertEqual((s["stage"], s["command"], s["warnings"]), ("explore", "/explore", []))
+        self.r.write("EXPLORE.md", "# Explore\n\n## BLOCKED\n\n- Does the API allow it?\n")
+        self.assertEqual(self.r.state()["stage"], "blocked")  # a blocker holds the roadmap too
         self.r.write("EXPLORE.md", "# Explore\n")
+        s = self.r.state()
+        self.assertEqual((s["stage"], s["command"], s["skipped"]), ("roadmap", "/roadmap", []))
+        self.r.write("ROADMAP.md", PHASES.format(a=" ", b=" "))
         s = self.r.state()
         self.assertEqual((s["stage"], s["command"]), ("plan", "/build"))
         self.assertIn("Phase 1", s["headline"])
@@ -234,6 +236,7 @@ class Quickie(unittest.TestCase):
         self.r.commit()
         s = self.r.state()
         self.assertEqual((s["stage"], s["track"]), ("explore", "pipeline"))
+        self.assertEqual(s["skipped"], ["GOAL.md"])  # EXPLORE.md is next, not skipped
         self.assertTrue(any("No GOAL.md" in w for w in s["warnings"]))
 
     def test_shipped_needs_deployed_clean_pushed_and_todo_ticked(self):
