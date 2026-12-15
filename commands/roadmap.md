@@ -83,6 +83,11 @@ moves over at its next stage, this one or whichever comes first:
   /build. PLAN.md keeps the tasks already done; unbuilt later phases in it
   shrink to their ROADMAP.md line.
 - SPEC.md and BRIEF.md stay as history. Nothing reads them from now on.
+- The project's CLAUDE.md keeps only what `~/.claude/commands/build.md` puts
+  there (stack, where data lives, conventions). Old hard rules and design
+  move out: a decision of mine goes to PLAN.md's Decisions (or, with nothing
+  built, to `history/`) with its source, and CLAUDE.md says only GOAL.md's
+  constraints bind. Show me what moved.
 
 ## Before you show me
 
