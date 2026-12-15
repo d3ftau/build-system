@@ -427,7 +427,7 @@ step:
 ```
 ~/projects/<app>/
   README.md        what it is, how to run it, where data lives, what to back up
-  CLAUDE.md        project rules and hard constraints
+  CLAUDE.md        stack, where data lives, project conventions (constraints live in GOAL.md)
   GOAL.md  ROADMAP.md  EXPLORE.md  PLAN.md  BUILD-LOG.md   (DISCOVERY.md, AUDIT.md, CHECKPOINT.md)
   compose.yml      from the platform's templates
   Dockerfile
