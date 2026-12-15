@@ -66,7 +66,8 @@ questions:
   commands, the shape. A convoluted plan or build log is the sign to look
   hardest. EXPLORE.md keeps Claude's pick from before my ideas came in:
   where the shape moved off it, check the stated reason holds, or whether
-  it just folded to what I said.
+  it just folded to what I said. A part that rests only on reasoning, with
+  another way still standing and no try-out to settle it, is a finding.
 
 Cutting scope isn't your job; "do it differently" or "don't" is. **No
 objection** is a normal report and often the right one. AUDIT.md lists what

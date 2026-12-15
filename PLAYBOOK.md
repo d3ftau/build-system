@@ -150,6 +150,13 @@ its pick is better. Only GOAL.md binds; DISCOVERY.md is notes. And Claude is a
 co-designer with a say (`~/.claude/CLAUDE.md`): it challenges me, itself and
 the plan, and says when an earlier call of its own turns out wrong.
 
+**Try the other ways before assuming ours is best** (12-15). Plans assumed the
+way they'd reasoned out was best, often on nothing, and built every phase on
+it; a bet only ever asked whether that one way worked at all. Now a pick that
+rests on reasoning alone, with another way still in the running, becomes a
+**try-out**: the ways built side by side on real data as the first phase, even
+a one-task one, before anything is planned on top.
+
 Commit each document once it's settled. Every stage after `/discovery` runs
 the review (below), which keeps `AUDIT.md`.
 
@@ -200,8 +207,9 @@ that isn't merges forward; Build 1 is the smallest piece I'd use if nothing
 else got built), and the current build into phases as checkbox lines in
 ROADMAP.md: `- [ ] **Phase 1 — <what I can use or try>.** Try it: <how>.
 Solves: E1.` Every part of the map gets a phase, written onto the map's line.
-The first phase is the smallest thing I'd use or try, and holds any
-invalidating bet, since everything after rests on it. Each line
+Each try-out is its own phase (its line says `Decides:` instead of
+`Solves:`), right before the first phase that rests on its answer. Then the smallest thing I'd use or
+try, holding any invalidating bet, since everything after rests on it. Each line
 names the worked examples it solves; a foundation phase must leave every
 example solvable. Later builds get a line or two. `/build` may reword,
 reorder or cut later lines from what I noticed; `/roadmap` runs again to
@@ -229,9 +237,13 @@ its keep-alive cost stated.
 
 It builds candidate shapes from what it found and walks every worked example
 through each; one that can't solve an example is out. It picks one and writes
-it down as **Claude's pick (before Greg's ideas)**. Only then does it read my
-held-back ideas and ask what else I had in mind; each is researched like any
-candidate, and where its pick is better it says so. The chosen shape says
+it down as **Claude's pick (before Greg's ideas)**, saying what each part rests
+on: tried, documented, or only reasoned. Only reasoned, with another way still
+in the running, makes a **try-out**: the ways, the real data, what decides.
+Only then does it read my held-back ideas and ask what else I had in mind;
+each is researched like any candidate, and where its pick is better it says
+so. An idea of mine that survives without clearly winning joins the try-out,
+so a trial settles it rather than an argument. The chosen shape says
 which parts came from whom and why. I'm asked only about choices that change
 what I get or what it costs to run. It ends with **the map** of that shape:
 one line per part, what starts it, what it reads, and per run how many
@@ -240,13 +252,14 @@ requests, model calls and messages it makes.
 Findings are **CONFIRMED**, **WRONG**, **BLOCKED** (checkable, unchecked) or
 **BET** (unknowable without building). The line between the last two is the
 one that matters: needing an account or waiting a week for an export is
-BLOCKED, not a bet, and nothing is planned while something is BLOCKED.
+BLOCKED, not a bet, and nothing is planned while something is BLOCKED. A
+choice a cheap trial would settle is a try-out, not a bet.
 
 The failure this exists to prevent: asserting that a whole product category
 can't do something standard, and inventing a subsystem to route around a
 limitation that never existed (see the worked example below).
 
-A claim about how well a model judges something is a BET only if some result
+A claim about how well a model judges something is a try-out only if some result
 would change the design (a cheaper model, a fallback, plain code, no feature);
 otherwise it's labelled untested and left to my verdicts on real output
 (`025`). And loading a site once proves it can be reached, not that it will
@@ -265,10 +278,13 @@ needs nothing built, and new scope, with "a later phase" recommended.
 Technical choices with sensible defaults aren't asked; it makes them and logs
 them.
 
-**The order is the point.** An invalidating bet is proved first with the
-smallest real slice of code. Then the quickest real path, real at every stage,
-narrow not fake. The scaffold is part of the first task (`014`). The first
-phase ends **deployed for real**: running on the platform, back by itself
+**The order is the point.** A try-out phase builds each way as cheaply as it
+can, side by side on the same real data, and shows me the results; throwaway
+code, no deploy, and one task is fine. An invalidating bet is proved first with
+the smallest real slice of code. Then the quickest real path, real at every
+stage, narrow not fake. The scaffold is part of the first task of the first
+phase that builds code meant to last (`014`), and that phase ends **deployed
+for real**: running on the platform, back by itself
 after a reboot, and a failed run reaches me. When the real run happens once
 (a migration, a cutover), the full rehearsal is the last task, on frozen code
 (`019`). Every phase ends in something I can use or try. A re-plan starts from
@@ -314,7 +330,9 @@ clear the window and run `/checkpoint`.
 It starts by asking what I noticed using or trying the phase — in chat, with
 no forced wait; if I haven't tried it yet it tells me how. What I say goes in
 CHECKPOINT.md in my words, outweighs its own findings, and is what the next
-phase is planned from.
+phase is planned from. After a try-out phase, the results decide the way (its
+pick, my call), and `/roadmap` re-cuts the later phases if the winner changes
+the map.
 
 Then it asks **is what this phase built good enough to build the next one
 on?** — a component passing its gate at 33% correct can hold up everything

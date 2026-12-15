@@ -104,11 +104,11 @@ the verdict isn't allowed yet: run the generic one first.
 ## 5. Claims about model judgment
 
 List anything resting on a model reliably classifying text, detecting intent,
-or scoring relevance. It's a BET only if some result would change the design:
-a cheaper model, a stronger fallback, plain code, or no feature. Name that
-decision, then the smallest real test, and try to break the claim against one
-unflattering example first. If no result would change anything, write it as
-**untested** in one line and move on: my verdicts on real output judge it.
+or scoring relevance. If some result would change the design (a cheaper
+model, a stronger fallback, plain code, or no feature), it's a try-out
+(section 6), with those as the ways to try; try to break the claim against
+one unflattering example first. If no result would change anything, write it
+as **untested** in one line and move on: my verdicts on real output judge it.
 
 ## 6. Your pick
 
@@ -121,9 +121,17 @@ something you found) is context: say what the way would have to change and
 what that costs. Any part using a model names the fuzzy judgment that needs
 it (`~/.claude/CLAUDE.md`).
 
-Pick the shape yourself. Write it into EXPLORE.md now, as `## Claude's pick
-(before Greg's ideas)`: the shape and why it beat the others. It stays as
-written, whatever happens next.
+Pick the shape yourself, and say what each part of it rests on: **tried**
+(seen working on real data), **documented**, or **reasoned** (an argument,
+nothing more). Where it rests on reasoning and another way is still in the
+running, that's a **try-out**: name the ways, the real data to try them on,
+and what would decide between them (a number, or what I'd see side by side).
+Don't settle on paper what a cheap trial would settle for real: your pick is
+the favourite going in, not the winner.
+
+Write it into EXPLORE.md now, as `## Claude's pick (before Greg's ideas)`:
+the shape, why it beat the others, what it rests on, and the try-outs. It
+stays as written, whatever happens next.
 
 ## 7. Then my ideas
 
@@ -134,7 +142,8 @@ research it like any candidate (sections 3–5) and walk the examples through
 it. My idea carries weight for its reasons, not for being mine. Where your
 pick is better, say so plainly and why, and shut mine down if it deserves
 it. Switch only for a reason you can state; if the final shape is mostly
-mine, say what beat your pick.
+mine, say what beat your pick. An idea of mine that survives but doesn't
+clearly beat yours joins the try-out, so a trial settles it, not an argument.
 
 If a choice is left that changes what I'd get or what it costs to run, give
 me each option in two or three lines (what it makes easy, what it makes
@@ -156,16 +165,19 @@ Four verdicts:
 - **BET** — unknowable without building. State what being wrong costs.
 
 Only a BET if checking is impossible, not inconvenient. Needs-an-account,
-needs-a-signup, slow-to-arrive are all BLOCKED.
+needs-a-signup, slow-to-arrive are all BLOCKED. A choice between ways that a
+cheap trial would settle is a try-out, not a bet: a BET is what only the real
+thing running answers (whether a site puts up with our schedule).
 
-Per BET: survivable (note it, proceed), invalidating (the plan proves it
-first, with the smallest real slice of code), or fatal and untestable (say so —
+Per BET: survivable (note it, proceed), invalidating (the first phase proves
+it, with the smallest real slice of code), or fatal and untestable (say so —
 that's a decision about whether to start).
 
 End with what this rules in and out: what the platform covers, candidates
 still viable with any new stack they'd add, each one eliminated with the
 finding that killed it, the shape chosen (which parts came from your pick,
-which from me, and why), and the walk-through of each example.
+which from me, and why), the walk-through of each example, and `## Try-outs`:
+each with its ways, the real data, and what decides.
 
 Last, **the map** of the chosen shape, as `## Map`, the final section of
 EXPLORE.md, and shown to me with the shape: one line per part, what starts

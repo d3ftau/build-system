@@ -36,9 +36,15 @@ start a second beside it, and keep earlier builds' entries as they are.
   from my side>. Solves: E1, E3.`
   - The phases are cut from the map: every part of it gets built by one.
     Add to each line of EXPLORE.md's map the phase that builds it.
-  - The first phase is the smallest thing I'd use or try, as early as it can
-    come. An invalidating BET in EXPLORE.md goes in it, since everything
-    after rests on it. Each later one adds something I'd use or try.
+  - Each try-out in EXPLORE.md is its own phase, right before the first
+    phase that rests on its answer, so one the whole build rests on comes
+    first: the ways built side by side, as cheaply as they can be, on real
+    data. Its line says `Decides: <what>` in place of Solves, and Try it is
+    looking at the results side by side. The phases after it stay rough
+    until it's decided.
+  - Then the smallest thing I'd use or try, as early as it can come, with
+    any invalidating BET in EXPLORE.md in it, since everything after rests
+    on it. Each later one adds something I'd use or try.
   - "Solves" names the worked examples it solves for real by its end. A
     foundation phase that solves none on its own says so, and must leave
     each one solvable: a phase that hides what a later example needs has

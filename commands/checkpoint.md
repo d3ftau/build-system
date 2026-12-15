@@ -37,6 +37,11 @@ findings, and the next phase is planned from it.
    for real, the way I'd meet it. One that fails is a fix or a re-plan,
    never a note. For a foundation phase, check it still leaves every example
    solvable.
+   **After a try-out phase** (its ROADMAP.md line says Decides), the results
+   decide. Compare the ways on what EXPLORE.md said decides, on the same real
+   data, with samples of each, worst included. Which way wins, and why, is a
+   decision for me (`D`), your pick first. If the winner changes the map, the
+   next step is /roadmap, to re-cut the phases after it.
 
 2. **Read the code fresh.** Review this phase's diff (`git log` and
    `git diff` from the previous checkpoint) as a reviewer who didn't write
@@ -172,4 +177,5 @@ When I've answered, tick the `/checkpoint` line and write my decision under it
 in one line, with the item labels I approved. If it's proceed, tick the
 phase's line in ROADMAP.md too. Add what I said I noticed to CHECKPOINT.md if
 it came after the report. End with the next step: /build, which plans the
-next phase from what I noticed.
+next phase from what I noticed, or /roadmap after a try-out whose winner
+changed the map.

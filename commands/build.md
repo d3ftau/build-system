@@ -43,7 +43,8 @@ the lines after it, or cut one; say what changed and why. If what I noticed
 points somewhere worse than the plan, say so and why before planning from
 it. If /checkpoint said fix first or re-plan, this phase is that.
 
-**Proportion.** About six tasks at most, and as few as the phase needs. Size
+**Proportion.** About six tasks at most, and as few as the phase needs: one
+is fine when the phase exists to find something out. Size
 each task as the smallest unit with its own test that's worth checking
 separately; fold setup, config and docs into the task whose deliverable needs
 them. Plan this phase only. Later phases stay one line in ROADMAP.md until
@@ -75,6 +76,11 @@ prevents. If the saving doesn't clearly win, it's a question with "don't
 build it" as an option.
 
 **The order is the point.**
+- **A try-out phase** (its ROADMAP.md line says Decides) builds each way in
+  EXPLORE.md's try-out as cheaply as it can be, on the same real data, and
+  ends by showing me the results side by side, measured on what decides.
+  Throwaway code is fine: no scaffold, no deploy. Nothing after it gets
+  planned until it's decided.
 - An invalidating BET (EXPLORE.md) goes first, proved by the smallest slice
   of real code with everything around it faked.
 - Then the quickest real path to something I can use: the single simplest
@@ -85,10 +91,10 @@ build it" as an option.
   top. The early run is a cheap probe, and the last task before the real run
   is the full rehearsal on frozen code, with a list of what it still does
   differently. Cutting testing never cuts this one.
-- The first task carries the scaffold: Makefile with `dev`/`test`/`check`,
-  `.env.example`, `.gitignore`, the platform's deploy template, a first real
-  test.
-- The first phase ends deployed for real: running on the platform, back by
+- The first phase that builds code meant to last carries the scaffold in its
+  first task: Makefile with `dev`/`test`/`check`, `.env.example`,
+  `.gitignore`, the platform's deploy template, a first real test.
+- That phase ends deployed for real: running on the platform, back by
   itself after a reboot, and a failed run reaches me the first time through
   the platform's failure route. Delaying or hiding a failure notice needs my
   words.
