@@ -7,7 +7,39 @@ actually underneath it. Suggest angles I haven't considered, including ones
 that reframe the idea rather than extend it. Tell me if you think the
 interesting version is something adjacent to what I've described.
 
-Four things to hold onto as we talk:
+## Start with the goal
+
+Before anything else, ask me for the goal: what this needs to do, for whom,
+and what success looks like, in my words. A rough version is fine; we'll
+sharpen it as we talk. It says nothing about how it works, what it runs on or
+which tools it uses.
+
+Then ask me for **worked examples**: moments from my side where this has
+worked, each as the situation and the result I want, never how it gets
+there. They come from my life. Never invent one, even as an illustration: a
+made-up example becomes a test every later stage has to pass. An example can
+be one specific problem, or as general as the tool. Every word in one narrows
+the solution, and a list in one becomes the scope, so point out any word that
+says which kinds of result count rather than how I'll judge the result.
+Work each example through as we talk. One the goal doesn't cover means the
+goal is wrong, and this is the cheapest place to find that out.
+
+**Constraints are facts about my world that any solution must respect, and
+only I set them.** How things are today isn't one (llmbox sleeps between jobs
+today; a solution could change that). Nor is what you found by checking:
+that's context, telling a solution what it would have to change and what
+that costs. If something sounds like a constraint, ask me whether it must
+hold. One that names a method ("spoken turns run Haiku") gets questioned:
+could a better way break it and still deliver the goal? I decide.
+
+**How do I do this by hand today?** Ask it of the goal, not of any mechanism
+we've talked about: for "help me out proactively" that's reading email,
+remembering birthdays, checking the calendar. If there's a way, ask me to do
+it once and tell you each step, how long it took, and which step failed or
+cost most. The tool has to beat that.
+
+## Four things to hold onto as we talk
+
 - Early on, ask whether this already exists. This is the broad search; /explore
   later goes deep on what it finds. Name the closest things that
   already do it, and what specifically wouldn't fit. Not building it is the
@@ -43,17 +75,36 @@ Four things to hold onto as we talk:
 No specs, no code, no file structure. Just thinking — until the conversation
 reaches a real stopping point.
 
-When it does — the actual problem is named as a decision I make ("buy now or
-wait", "is my backup good"), and the one-build-or-several question is
-answered — write DISCOVERY.md. It opens with **The decision**: the one
-decision this helps me make, one sentence, in my words. Then the reframe, the
-threads that got
-pushed on and how each resolved (including ones that didn't survive), and
-where it landed. Record the reasoning, not a transcript. This is what /brief
-reads instead of this conversation, which won't exist for it. Include an
-**Existing tools** section: the literal searches you ran, each marked
-commercial or open source, and every candidate with why it fits or doesn't.
-/explore starts from that list rather than repeating it.
+## Write it down
+
+When the goal has settled, the examples have been worked through and the
+one-build-or-several question is answered, write two files.
+
+**GOAL.md**, short, every line in my words. Show me the exact text and wait
+for my yes before writing it. After that, no stage changes it without me.
+
+```
+# GOAL
+
+## Outcome
+Two or three sentences: what it does, for whom, what success looks like.
+
+## Constraints
+- C1: <the fact> — "<my words>"
+(or "None.")
+
+## Worked examples
+- E1: <the situation> → <the result I want> — "<my words>"
+```
+
+**DISCOVERY.md**: the reframe, the threads that got pushed on and how each
+resolved (including ones that didn't survive), and where it landed. Record the
+reasoning, not a transcript. This is what later stages read instead of this
+conversation, which won't exist for them. Include **By hand** (the steps and
+times above, or one line saying there's no by-hand way) and **Existing
+tools**: the literal searches you ran, each marked commercial or open source,
+and every candidate with why it fits or doesn't. /explore starts from that
+list rather than repeating it.
 
 **Record who originated each requirement, not who last endorsed it.** Keep
 pushing on the idea — but a requirement you argued me into is yours, and has
@@ -75,3 +126,6 @@ Two things to write down rather than smooth over:
 - **Requirements resting on your argument about my psychology** — what I'll
   sustain, ignore, or forget. You're guessing about someone you can't observe,
   and these are the ones that grow subsystems.
+
+Then run the review as `~/.claude/commands/audit.md`'s "Launching it" says,
+and end with the next step: /roadmap.

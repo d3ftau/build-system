@@ -2,10 +2,12 @@ This runs in a brand-new session. If this conversation has history above this
 message, stop and tell me to start a fresh one — the point is a reader who
 didn't build it and hasn't inherited its assumptions.
 
-Read BRIEF.md, PLAN.md, SPEC.md and CLAUDE.md, and BUILD-LOG.md, CHECKPOINT.md
-and DESIGN.md if they exist.
+Read GOAL.md, ROADMAP.md, PLAN.md, CLAUDE.md and DISCOVERY.md, and
+BUILD-LOG.md and CHECKPOINT.md if they exist. Quote GOAL.md's outcome at the
+top of the report. No GOAL.md but older documents (BRIEF.md, SPEC.md)? Do
+`~/.claude/commands/roadmap.md`'s "Moving an older project over" first.
 A build started before 2026-10-11 has no BUILD-LOG.md; its decisions are in the
-plan's and spec's own notes, and you read those instead.
+plan's own notes, and you read those instead.
 The phase being checked is everything above the first unticked `/checkpoint`
 line in PLAN.md, back to the previous checkpoint. Every task in it passed its
 own gate on the code as it was then; step 5 asks whether that still holds.
@@ -15,6 +17,12 @@ The question is
 Scale this to the app. A personal app gets judged on whether it does the job
 for me, not on production polish.
 
+**First, ask me what I noticed** using or trying what this phase built: one
+open question in chat, not a survey. If I haven't tried it, tell me how in a
+line and carry on; my answer can come later. What I say goes in
+CHECKPOINT.md under "What Greg noticed", in my words. It outweighs your own
+findings, and the next phase is planned from it.
+
 1. **Real output.** For each thing the phase built that produces output, run
    it on real data — the project's actual inputs, not test fixtures — and look
    at what comes out. Measure every **Fails if** threshold PLAN.md set. Where
@@ -23,29 +31,33 @@ for me, not on production polish.
    worst ones. A rate of "returned something" is not a rate of "returned the
    right thing". If a live run /build's log says the phase waits for hasn't
    happened yet, stop and tell me when to come back. Once there's a week of
-   data, measure how fast each input in SPEC.md's Interfaces really changes,
-   against the cadence set for it.
+   data, measure how fast each input in PLAN.md's Outside systems really
+   changes, against the cadence set for it.
+   **Run each worked example** this phase's ROADMAP.md line says it solves,
+   for real, the way I'd meet it. One that fails is a fix or a re-plan,
+   never a note. For a foundation phase, check it still leaves every example
+   solvable.
 
 2. **Read the code fresh.** Review this phase's diff (`git log` and
    `git diff` from the previous checkpoint) as a reviewer who didn't write
    it. Grade every problem by what it does to me using the app — not by
-   whether the spec mentions the case. A spec's silence isn't permission for
+   whether the plan mentions the case. A plan's silence isn't permission for
    something to break in a way any reasonable person would expect to work.
    Grade each as **breaks it for me**, **worth fixing** or **minor**. The
    grade sets its fate in the report: anything that breaks it is a fix or a
    decision, never a note.
 
 3. **The rulings.** Read BUILD-LOG.md's `Ruling:` lines for this phase (or,
-   for an older build, the decisions recorded in PLAN.md and SPEC.md notes). Any
+   for an older build, the decisions recorded in the plan's notes). Any
    you'd have decided differently, or that quietly changed what I get, name
-   them. Each decision of mine quoted in BUILD-LOG.md should show in SPEC.md
-   where it applies; a SPEC.md that still says otherwise is a finding. So is
+   them. Each decision of mine quoted in BUILD-LOG.md should show in PLAN.md's
+   Decisions; a PLAN.md that still says otherwise is a finding. So is
    a `U` item (not tested for real) from /build's report that is still
-   untested. List the `[ASSUMED, kept]` rules that shaped what I got this phase, for
-   me to confirm or strike. Many rulings that changed what I see in one phase
-   is itself a finding: the spec is thin there.
-   Then count what came in outside the gates: FRs added since SPEC.md's first
-   commit that serve no line of BRIEF.md; commits since the previous checkpoint
+   untested. List the decisions with you as their source that shaped what I
+   got this phase, for me to confirm or strike. Many rulings that changed what
+   I see in one phase is itself a finding: the plan was thin there.
+   Then count what came in outside the gates: tasks that serve no part of the
+   phase's ROADMAP.md line; commits since the previous checkpoint
    whose message starts with no task id; open files in
    `~/projects/build-system/enhancements/open/` about this project. Each is a
    finding.
@@ -59,10 +71,15 @@ for me, not on production polish.
    still rest on decisions that hold? Which earlier passes does it rely on,
    and has anything they ran on changed since? If the real run happens once,
    does the plan still end with the full rehearsal on frozen code? A plan or
-   re-plan without it is **re-plan**. Check CLAUDE.md's hard rules for
-   anything added mid-build by the agent rather than by me. Then read SPEC.md
+   re-plan without it is **re-plan**. Anything in CLAUDE.md or PLAN.md treated as binding that
+   isn't a GOAL.md constraint is a finding. Then read PLAN.md's What runs
    cold: from it alone, say what runs. Anything the code or log contradicts,
    and any line telling history rather than what's true now, is a decision.
+   Read the ROADMAP.md lines still to come against what this phase taught:
+   which would you reword, reorder or cut? And if anything asked for since
+   the last checkpoint doesn't fit GOAL.md (its outcome, a constraint, a new
+   kind of example), that's a goal change: it's the first decision, and
+   nothing else proceeds until I've answered it.
    If this phase redesigned the build's core approach, re-run /explore's
    existence search (domain and generic, commercial and open source) with the
    new understanding of the job. A redesign often lands on something that
@@ -71,11 +88,11 @@ for me, not on production polish.
 6. **Is it still worth it?** A challenge, every checkpoint, in two parts.
    First, each thing I receive — each kind of message, page, file or alert,
    and anything switched off rather than removed: what it actually produced
-   for me since the previous checkpoint, and its time against BRIEF.md's By
-   hand. Each gets keep, cut or next build. That I asked for it is no reason
+   for me since the previous checkpoint, and its time against DISCOVERY.md's
+   By hand. Each gets keep, cut or next build. That I asked for it is no reason
    to keep it; what it produced is. If CHECKPOINT.md's history shows two
    fix-first verdicts in a row, or a fix count that isn't falling, judge the
-   whole build against BRIEF.md here, not just this phase.
+   whole build against GOAL.md here, not just this phase.
    Then what's built and still to come, limited to the expensive
    automation: the pieces that brought a new secret, permission, cross-machine link, mode or
    rehearsal rig, or that exist to fix a problem another piece created.
@@ -88,11 +105,12 @@ for me, not on production polish.
    whether this is over-engineered, answer from this step and say plainly
    what was over-built, before what to keep.
 
-7. **Can a person use what exists?** Re-run PLAN.md's human surface table
-   against the code as it is now. If this phase was meant to end deployed,
-   check it's running, comes back after a restart, and that a failed run
-   would reach me. Read each message I get, word for word, against the FR
-   that asked for it.
+7. **Can a person use what exists?** Check each screen, message and
+   notification the plan lists, and a way into every table holding my data
+   that isn't SQL, against the code as it is now. If this phase was meant to
+   end deployed, check it's running, comes back after a restart, and that a
+   failed run would reach me. Read each message I get, word for word, against
+   what the plan said it would say.
 
 ## The report
 
@@ -100,7 +118,7 @@ Before you send it, run the audit as `~/.claude/commands/audit.md`'s
 "Launching it" says. Its report and questions come before your verdict, and
 a better-way or don't-build verdict from it is weighed in yours.
 
-Report only. Don't fix code or edit PLAN.md. I read and answer this on my
+Report only. Don't fix code or edit PLAN.md or ROADMAP.md. I read and answer this on my
 phone, so the work above is thorough and the report is short.
 
 **Every finding gets a fate**, and the report is sorted by fate, not by step:
@@ -149,4 +167,7 @@ message:
   your verdict first.
 
 When I've answered, tick the `/checkpoint` line and write my decision under it
-in one line, with the item labels I approved.
+in one line, with the item labels I approved. If it's proceed, tick the
+phase's line in ROADMAP.md too. Add what I said I noticed to CHECKPOINT.md if
+it came after the report. End with the next step: /build, which plans the
+next phase from what I noticed.

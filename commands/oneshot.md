@@ -1,7 +1,7 @@
 Build this in one go: $ARGUMENTS
 
-For something small enough that the full pipeline (/brief → /explore → /spec →
-/plan → /build) would be ceremony. Same rules, one session, one approval.
+For something small enough that the full pipeline (/discovery → /roadmap →
+/explore → /build → /checkpoint) would be ceremony. Same rules, one session, one approval.
 
 This is a personal app — me, maybe immediate family; a missed or wrong day
 costs little. Scale everything to that.
@@ -59,7 +59,7 @@ format matters:
   decisions I approved, each in a line. This is the record that stops me
   re-arguing it in three months.
 
-Don't create BRIEF.md, SPEC.md, PLAN.md or the other pipeline docs: their
+Don't create GOAL.md, ROADMAP.md, PLAN.md or the other pipeline docs: their
 presence moves the project onto the pipeline track. If the project needs hard
 rules a future session must not break, put them in a short CLAUDE.md, with
 this line verbatim: "Tests may never be skipped, xfailed, or deleted to make a

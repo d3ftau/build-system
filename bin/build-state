@@ -15,9 +15,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 # Artifacts in pipeline order. Used to find the furthest one reached.
-# DESIGN.md is no longer written (/spec absorbed /design, 2026-10-11) but older projects have
-# one; it still shows in "docs", it just isn't a step.
-PIPELINE = ["BRIEF.md", "EXPLORE.md", "SPEC.md", "PLAN.md"]
+PIPELINE = ["GOAL.md", "ROADMAP.md", "EXPLORE.md", "PLAN.md"]
+# Older pipelines' documents (BRIEF.md and SPEC.md until 2026-12-15, DESIGN.md until 2026-10-11).
+# Projects partway through still have them: they show in "docs" and stand in for the steps they
+# came after, but are never asked for.
+OLD_DOCS = ["BRIEF.md", "SPEC.md", "DESIGN.md"]
+ALL_DOCS = ["DISCOVERY.md", *PIPELINE, *OLD_DOCS]
 
 CHECKBOX = re.compile(r"^\s*[-*]\s*\[([ xX])\]\s*(.+?)\s*$", re.MULTILINE)
 
@@ -213,8 +216,21 @@ def roadmap_builds(roadmap: str) -> list[dict]:
     return builds
 
 
+# ROADMAP.md phases of the current build: "- [x] **Phase 2 — What I can use.** Try it: ..."
+PHASE_LINE = re.compile(r"^\s*[-*]\s*\[([ xX])\]\s*\**\s*Phase\s+(\d+)\s*[—–:-]+\s*(.+?)\s*(?:\*\*.*)?$")
+
+
+def roadmap_phases(roadmap: str) -> list[dict]:
+    out = []
+    for line in roadmap.splitlines():
+        if (m := PHASE_LINE.match(line)):
+            out.append({"id": f"Phase {m.group(2)}", "name": _clean(m.group(3)).rstrip("."),
+                        "done": m.group(1).lower() == "x"})
+    return out
+
+
 def current_build(*docs: str | None) -> int | None:
-    """The build number named in the first line of BRIEF.md or PLAN.md ("PLAN — Build 1: ...")."""
+    """The build number named in the first line of PLAN.md ("PLAN — Build 1: ...") or BRIEF.md."""
     for doc in docs:
         if doc and doc.strip() and (m := re.search(r"\bBuild\s+(\d+)\b", doc.splitlines()[0])):
             return int(m.group(1))
@@ -385,25 +401,6 @@ def furthest_artifact(root: Path) -> str | None:
     return next((n for n in reversed(PIPELINE) if (root / n).exists()), None)
 
 
-def agreed_warning(spec: str) -> str | None:
-    agreed = spec.count("[AGREED]")
-    stated = spec.count("[STATED]")
-    if not agreed:
-        return None
-    line = (
-        f"SPEC.md carries {agreed} [AGREED] requirement"
-        f"{'s' if agreed != 1 else ''} against {stated} [STATED]."
-    )
-    if agreed > stated:
-        line += (
-            " More was proposed to you than you asked for — that's the"
-            " cheapest scope to be wrong about."
-        )
-    else:
-        line += " Those are the first things to cut if this comes back too big."
-    return line
-
-
 def assess(root: Path) -> Report:
     if (root / "PLAYBOOK.md").exists() and (root / "commands").is_dir():
         return Report(
@@ -417,39 +414,51 @@ def assess(root: Path) -> Report:
     def later(*names: str) -> bool:
         return any((root / n).exists() for n in names)
 
-    brief = read(root, "BRIEF.md")
-    if brief is None and not later("EXPLORE.md", "SPEC.md", "PLAN.md"):
-        if not later("DISCOVERY.md", "ROADMAP.md") and (quick := assess_quickie(root)):
-            return quick
+    warnings: list[str] = []
+    if read(root, "GOAL.md") is None:
+        if not later("ROADMAP.md", "EXPLORE.md", "PLAN.md", "BRIEF.md", "SPEC.md"):
+            if not later("DISCOVERY.md") and (quick := assess_quickie(root)):
+                return quick
+            return Report(
+                stage="not-started",
+                headline="Nothing started here yet.",
+                detail=[
+                    "There's no GOAL.md, so the pipeline hasn't begun.",
+                    "/discovery talks the idea through and writes GOAL.md: the outcome,"
+                    " any constraints you set, and worked examples it must solve. If it's"
+                    " small, build it in one go with /oneshot.",
+                ],
+                command="/discovery   — or /oneshot if it's small",
+            )
+        warnings.append("No GOAL.md: this project predates it. The next command drafts one"
+                        " from the older documents for you to approve.")
+
+    roadmap = read(root, "ROADMAP.md")
+    if roadmap is None and not later("EXPLORE.md", "SPEC.md", "PLAN.md"):
         return Report(
-            stage="not-started",
-            headline="Nothing started here yet.",
-            detail=[
-                "There's no BRIEF.md, so the pipeline hasn't begun.",
-                "If the idea is still half-formed, talk it through first."
-                " If you can already describe 'done' in one sentence, go"
-                " straight to the brief — or, if it's small, build it in one"
-                " go with /oneshot.",
-            ],
-            command="/discovery   — or /brief if 'done' is clear, /oneshot if it's small",
+            stage="roadmap",
+            headline="The goal is written. Next is the roadmap.",
+            detail=["It splits the work into builds, and the first build into phases, each ending"
+                    " in something you can use or try. Only the next phase gets planned in detail,"
+                    " after you've tried the last."],
+            command="/roadmap",
+            warnings=warnings,
         )
 
     explore = read(root, "EXPLORE.md")
     if explore is None and not later("SPEC.md", "PLAN.md"):
         return Report(
             stage="explore",
-            headline="The brief is written, but nothing has been checked against reality.",
+            headline="The roadmap is written, but nothing has been checked against reality.",
             detail=[
-                "What the platform already covers, and what the candidate tools"
-                " actually do, hasn't been established. The spec shouldn't start"
-                " without it — that's how an option gets ruled out for a reason"
-                " that stopped being true.",
+                "What the platform already covers, what the candidate tools actually do, and"
+                " whether a shape solves every worked example on paper, hasn't been established.",
             ],
             command="/explore",
+            warnings=warnings,
         )
 
     blocked = blocked_items(explore) if explore else []
-    spec = read(root, "SPEC.md")
 
     # A blocker halts everything downstream, however far along the build is.
     if blocked:
@@ -465,55 +474,37 @@ def assess(root: Path) -> Report:
                 "Clear each one — either find the answer, or cut what depends"
                 " on it and say what was cut."
             ),
-        )
-
-    if spec is None and not later("PLAN.md"):
-        return Report(
-            stage="spec",
-            headline="Exploration is done and clear. Next is the spec.",
-            detail=["This picks the shape and writes CLAUDE.md and SPEC.md — no code."],
-            command="/spec",
-        )
-
-    spec = spec or ""
-    warnings = [w for w in [agreed_warning(spec)] if w]
-
-    # Built = every SPEC requirement ticked; the plan's tasks only if the spec has none. When
-    # all FRs are ticked the plan's own ticks have lagged (it was abandoned or rescoped), and
-    # holding the project in the build loop over that would be wrong.
-    plan = read(root, "PLAN.md")
-    done, total, next_task = plan_progress(plan) if plan else (0, 0, None)
-    feats = features(spec)
-    built = all(f["done"] for f in feats) if feats else bool(total) and done == total
-    if feats and built and total and done < total:
-        warnings.append(f"Every FR in SPEC.md is ticked but PLAN.md has {total - done} unticked"
-                        " task(s). Tick or strike them so the plan matches what was built.")
-
-    # [ASSUMED] gates only the plan. Once a plan exists it's too late to keep them out of it,
-    # but each is still a decision nobody made, so it stays a warning.
-    assumed = spec.count("[ASSUMED]")
-    if assumed and (built or plan is not None):
-        # Too late to keep them out of the plan, but each is still a decision never made.
-        warnings.append(f"SPEC.md still has {assumed} [ASSUMED] tag{'s' if assumed != 1 else ''}"
-                        " nobody ruled on. Keep (quote the answer, or mark it [ASSUMED, kept]) or cut each one.")
-    elif assumed:
-        return Report(
-            stage="spec",
-            headline=f"The spec has {assumed} [ASSUMED] item{'s' if assumed != 1 else ''} waiting for you.",
-            detail=[
-                "Each one is something you didn't say. Keep it (quote your answer, or mark it [ASSUMED, kept])"
-                " or cut it before the plan is written.",
-            ],
-            command_note="Rule on them in SPEC.md, then /plan.",
             warnings=warnings,
         )
 
-    if plan is None and not built:
+    # Built = every ROADMAP.md phase ticked (each is ticked when its checkpoint says proceed).
+    # Older projects have no phases: every SPEC requirement ticked, else every PLAN task. When
+    # all FRs are ticked the plan's own ticks have lagged (abandoned or rescoped), and holding
+    # the project in the build loop over that would be wrong.
+    plan = read(root, "PLAN.md")
+    done, total, next_task = plan_progress(plan) if plan else (0, 0, None)
+    phases = roadmap_phases(roadmap or "")
+    feats = features(read(root, "SPEC.md") or "")
+    if phases:
+        built = all(p["done"] for p in phases) and done == total
+    else:
+        built = all(f["done"] for f in feats) if feats else bool(total) and done == total
+    if not phases and feats and built and total and done < total:
+        warnings.append(f"Every FR in SPEC.md is ticked but PLAN.md has {total - done} unticked"
+                        " task(s). Tick or strike them so the plan matches what was built.")
+
+    # Nothing left to build in PLAN.md: the next phase is planned (in plan mode) by /build.
+    if not built and (plan is None or done == total):
+        nxt = next((p for p in phases if not p["done"]), None)
         return Report(
             stage="plan",
-            headline="The spec is settled. Ready to plan.",
-            command="/plan",
-            command_note="Restart with `claude --permission-mode plan` first — not just /plan in this session.",
+            headline=f"Ready to plan {nxt['id'] if nxt else 'the next phase'}.",
+            detail=[
+                *([f"{nxt['name']}."] if nxt else []),
+                "/build plans it in plan mode from what you noticed trying the last one,"
+                " asks what it needs from you, then builds it.",
+            ],
+            command="/build",
             warnings=warnings,
         )
 
@@ -552,7 +543,9 @@ def assess(root: Path) -> Report:
 
     if not built:
         detail = [f"{done} of {total} tasks done in PLAN.md."] if total else []
-        if feats:
+        if phases:
+            detail.append(f"{sum(p['done'] for p in phases)} of {len(phases)} phases done in ROADMAP.md.")
+        elif feats:
             detail.append(f"{sum(f['done'] for f in feats)} of {len(feats)} requirements ticked in SPEC.md.")
         if next_task:
             detail.append(f"Next up: {next_task}")
@@ -570,12 +563,16 @@ def assess(root: Path) -> Report:
     if not readme:
         warnings.append("There's no README.md. The plan's last task should have written one.")
 
+    cur = current_build(plan, read(root, "BRIEF.md"))
+    more = [b for b in roadmap_builds(roadmap or "") if cur and b["n"] > cur]
     return Report(
         stage="done",
         headline="This is built." + ("" if deployed else " Nothing deploys it, which is fine if it isn't a service.")
-        + " No commands left to run.",
+        + (" No commands left to run." if not more else ""),
         detail=[
             *([f"Runs via: {', '.join(deployed)}."] if deployed else []),
+            *([f"ROADMAP.md has Build {more[0]['n']} next: /roadmap splits it into phases when you want it."]
+              if more else []),
             "What's left is operating it: backups for anything that can't be"
             " regenerated, and a kill date if it goes unused.",
         ],
@@ -611,14 +608,18 @@ def render(report: Report, root: Path, style: Style) -> None:
 def facts(report: Report, root: Path) -> dict:
     """Everything the human output says, plus the parsed docs, for other tools (the dashboard)."""
     plan, spec, explore = read(root, "PLAN.md"), read(root, "SPEC.md"), read(root, "EXPLORE.md")
+    phases = roadmap_phases(read(root, "ROADMAP.md") or "")
+    docs = [n for n in ALL_DOCS if (root / n).exists()]
     tasks = plan_tasks(plan) if plan else []
     artifact = furthest_artifact(root)
     warnings = list(report.warnings)
     if artifact and (w := git_state(root, artifact)):
         warnings.append(w)
     project = project_root(root)
-    quickie = report.stage == "quickie" or (report.stage == "done" and artifact is None)
+    quickie = report.stage == "quickie" or (report.stage == "done" and not docs)
     present = [n for n in PIPELINE if (root / n).exists()]
+    if (root / "BRIEF.md").exists():  # an older project: BRIEF.md stood in for both
+        present += ["GOAL.md", "ROADMAP.md"]
     return {
         # "quickie" = outside the pipeline: progress comes from README.md's "## To do" list.
         "track": "quickie" if quickie else "pipeline",
@@ -632,16 +633,16 @@ def facts(report: Report, root: Path) -> dict:
         "command": report.command,
         "command_note": report.command_note,
         "warnings": warnings,
-        "docs": [n for n in ["DISCOVERY.md", "ROADMAP.md", *PIPELINE, "DESIGN.md"] if (root / n).exists()],
+        "docs": docs,
         "plan_committed": plan is not None and committed(root, "PLAN.md"),
         "blocked": blocked_items(explore) if explore else [],
-        "assumed": spec.count("[ASSUMED]") if spec else 0,
         "tasks": tasks,
         "done": sum(1 for t in tasks if t["done"]),
         "total": len(tasks),
-        "features": features(spec) if spec else [],
+        # The current build's phases (what Greg can use or try); older projects' SPEC.md FRs.
+        "features": phases or (features(spec) if spec else []),
         "builds": roadmap_builds(read(root, "ROADMAP.md") or ""),
-        "current_build": current_build(read(root, "BRIEF.md"), plan),
+        "current_build": current_build(plan, read(root, "BRIEF.md")),
     }
 
 

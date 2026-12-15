@@ -17,6 +17,20 @@ def git(cwd, *args):
     subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True)
 
 
+PHASES = """# ROADMAP
+
+## Builds
+
+### Build 1 — Find deals
+
+- [{a}] **Phase 1 — Search by hand.** Try it: run `deals search`. Solves: E1.
+- [{b}] **Phase 2 — Daily email.** Try it: wait for 8am. Solves: E1, E2.
+
+### Build 2 — Price history
+
+Charts of each tracked item's price.
+"""
+
 class Repo:
     """A project folder with a bare 'origin' it is pushed to."""
 
@@ -73,20 +87,22 @@ class Pipeline(unittest.TestCase):
         self.assertEqual((s["stage"], s["skipped"]), ("build", []))
 
     def test_old_design_doc_is_listed_but_never_a_step(self):
+        # An older project (BRIEF.md, no GOAL.md) with nothing planned: /build plans the first phase.
         self.r.write("BRIEF.md", "# Brief\n")
         self.r.write("EXPLORE.md", "# Explore\n")
         self.r.commit()
         s = self.r.state()
-        self.assertEqual((s["stage"], s["command"], s["skipped"]), ("spec", "/spec", []))
+        self.assertEqual((s["stage"], s["command"], s["skipped"]), ("plan", "/build", []))
+        self.assertTrue(any("No GOAL.md" in w for w in s["warnings"]))
         # A leftover DESIGN.md from the old pipeline doesn't move the stage, and shows in docs.
         self.r.write("DESIGN.md", "# Design\n")
         s = self.r.state()
-        self.assertEqual((s["stage"], s["skipped"]), ("spec", []))
+        self.assertEqual((s["stage"], s["skipped"]), ("plan", []))
         self.assertIn("DESIGN.md", s["docs"])
         # Reverse: remove it and it's gone from docs, stage unchanged.
         (self.r.dir / "DESIGN.md").unlink()
         s = self.r.state()
-        self.assertEqual(s["stage"], "spec")
+        self.assertEqual(s["stage"], "plan")
         self.assertNotIn("DESIGN.md", s["docs"])
 
     def test_next_task_stop_is_flagged(self):
@@ -131,25 +147,43 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(s["stage"], "done")
         self.assertIn("Nothing deploys it", s["headline"])
 
-    def test_assumed_gates_the_plan_then_warns(self):
-        self.r.write("SPEC.md", SPEC.format(a="x", b=" ") + "\n[ASSUMED] retry count\n")
-        self.r.write("README.md", "# Proj\n")
+    def test_goal_then_roadmap_then_explore(self):
+        self.r.write("GOAL.md", "# GOAL\n")
         self.r.commit()
-        self.assertEqual(self.r.state()["stage"], "spec")
-        # Once a plan exists the build carries on; the tag is a warning.
-        self.r.write("PLAN.md", "- [x] **T1 — a**\n- [ ] **T2 — b**\n")
         s = self.r.state()
-        self.assertEqual(s["stage"], "build")
-        self.assertTrue(any("1 [ASSUMED] tag nobody ruled on" in w for w in s["warnings"]))
-        self.r.write("SPEC.md", SPEC.format(a="x", b="x") + "\n[ASSUMED] retry count\n")
+        self.assertEqual((s["stage"], s["command"], s["warnings"]), ("roadmap", "/roadmap", []))
+        self.r.write("ROADMAP.md", PHASES.format(a=" ", b=" "))
+        s = self.r.state()
+        self.assertEqual((s["stage"], s["command"]), ("explore", "/explore"))
+        self.r.write("EXPLORE.md", "# Explore\n")
+        s = self.r.state()
+        self.assertEqual((s["stage"], s["command"]), ("plan", "/build"))
+        self.assertIn("Phase 1", s["headline"])
+        self.assertEqual([(f["id"], f["name"], f["done"]) for f in s["features"]],
+                         [("Phase 1", "Search by hand", False), ("Phase 2", "Daily email", False)])
+
+    def test_phases_decide_built(self):
+        self.r.write("GOAL.md", "# GOAL\n")
+        self.r.write("EXPLORE.md", "# Explore\n")
+        self.r.write("README.md", "# Proj\n")
+        self.r.write("ROADMAP.md", PHASES.format(a=" ", b=" "))
+        self.r.write("PLAN.md", "# PLAN — Build 1: x\n- [x] **T1 — a**\n- [ ] /checkpoint — Phase 1\n")
+        self.r.commit()
+        self.assertEqual(self.r.state()["stage"], "checkpoint")
+        # Checkpoint said proceed: plan all ticked, Phase 1 ticked, Phase 2 still to plan.
+        self.r.write("PLAN.md", "# PLAN — Build 1: x\n- [x] **T1 — a**\n- [x] /checkpoint — Phase 1\n")
+        self.r.write("ROADMAP.md", PHASES.format(a="x", b=" "))
+        s = self.r.state()
+        self.assertEqual((s["stage"], s["command"]), ("plan", "/build"))
+        self.assertIn("Phase 2", s["headline"])
+        # Every phase ticked: built, and a later build in ROADMAP.md is pointed to.
+        self.r.write("ROADMAP.md", PHASES.format(a="x", b="x"))
         s = self.r.state()
         self.assertEqual(s["stage"], "done")
-        self.assertTrue(any("1 [ASSUMED] tag nobody ruled on" in w for w in s["warnings"]))
-        # Reverse: rule on it (tag removed, or kept as a default) and the warning goes.
-        self.r.write("SPEC.md", SPEC.format(a="x", b="x") + "\nretry count\n")
-        self.assertFalse(any("[ASSUMED]" in w for w in self.r.state()["warnings"]))
-        self.r.write("SPEC.md", SPEC.format(a="x", b="x") + "\n[ASSUMED, kept] retry count\n")
-        self.assertFalse(any("nobody ruled on" in w for w in self.r.state()["warnings"]))
+        self.assertTrue(any("Build 2" in d for d in s["detail"]))
+        # Reverse: untick a phase and it's back to planning that phase, not done.
+        self.r.write("ROADMAP.md", PHASES.format(a="x", b=" "))
+        self.assertEqual(self.r.state()["stage"], "plan")
 
     def test_finished_phase_without_checkpoint_line_gates_the_next(self):
         p1 = "## Phase 1\n- [x] **T1 — a**\n- [x] /checkpoint — Phase 1\n## Phase 2\n- [x] **T2 — b**\n"
@@ -199,7 +233,8 @@ class Quickie(unittest.TestCase):
         self.r.write("ROADMAP.md", "# Roadmap\n")
         self.r.commit()
         s = self.r.state()
-        self.assertEqual((s["stage"], s["track"]), ("not-started", "pipeline"))
+        self.assertEqual((s["stage"], s["track"]), ("explore", "pipeline"))
+        self.assertTrue(any("No GOAL.md" in w for w in s["warnings"]))
 
     def test_shipped_needs_deployed_clean_pushed_and_todo_ticked(self):
         self.r.write("README.md", "# Proj\n\n## To do\n\n- [x] First\n- [ ] Second\n\n## Other\n\n- [ ] not a to-do\n")

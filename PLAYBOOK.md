@@ -2,7 +2,7 @@
 
 A workflow for taking an idea from a half-formed thought to a solid personal
 app running on `devbox` — quickly, on shared infrastructure, and built so it
-doesn't quietly break a week later. Nine slash commands in `./commands/` are
+doesn't quietly break a week later. Seven slash commands in `./commands/` are
 the executable steps.
 
 **The commands are the source of truth. This document explains them.** Agents
@@ -34,7 +34,7 @@ shouldn't be self-hosted here.
 `~/projects/platform/PLATFORM.md` lists what every app shares: one way to
 notify me, one way failures reach me, one way to schedule, one browser image,
 one Ollama, deploy templates, a default stack. `/explore` checks it first,
-`/spec` builds on it, and anything outside it needs a stated reason. That's
+`/build` builds on it, and anything outside it needs a stated reason. That's
 what stops five apps growing five schedulers.
 
 It's a default, not a wall — a clearly better tool that needs new stack is
@@ -91,7 +91,7 @@ to make a gate pass. Reducing coverage to go green is a failure, not a fix.
 - `~/.claude/CLAUDE.md` carries machine facts and standing preferences into
   every session; a project's `CLAUDE.md` adds only its own rules.
 - No plugin is required. (Superpowers was installed until 2026-10-11; its
-  useful ideas now live in `/plan`, `/build`, `/checkpoint` and `/stuck`.)
+  useful ideas now live in `/build`, `/checkpoint` and `/stuck`.)
 
 Standing rules: everything in git from the first commit; config from
 environment variables, never hardcoded paths or hostnames; secrets in `.env`,
@@ -103,18 +103,46 @@ never committed.
 
 | Step | Command | Writes |
 |---|---|---|
-| Think it through (optional) | `/discovery` | `DISCOVERY.md` |
-| Decide what this build is | `/brief` | `BRIEF.md`, `ROADMAP.md` if anything is deferred |
-| Check reality | `/explore` | `EXPLORE.md` |
-| Write the contract | `/spec` | `SPEC.md`, project `CLAUDE.md` |
-| Plan it | `/plan` (in plan mode) | `PLAN.md` |
-| Build a phase | `/build` | code, `BUILD-LOG.md`, ticks |
-| Judge the phase | `/checkpoint` (fresh session) | a verdict |
+| Set the goal | `/discovery` | `GOAL.md`, `DISCOVERY.md` |
+| Split it into usable chunks | `/roadmap` | `ROADMAP.md` |
+| Check reality, pick the shape | `/explore` | `EXPLORE.md` |
+| Plan the next phase, then build it | `/build` (plans in plan mode) | `PLAN.md`, project `CLAUDE.md`, code, `BUILD-LOG.md`, ticks |
+| Use it, then judge the phase | `/checkpoint` (fresh session) | a verdict, `CHECKPOINT.md` |
 | When something won't give | `/stuck` | — |
 | **Or, for something small: all of it in one go** | `/oneshot` | `README.md` (To do + Design), `BUILD-LOG.md` |
 
-Commit each document once it's settled. `/spec`, `/plan` and each
-`/checkpoint` end with the audit (below), which keeps `AUDIT.md`.
+Then `/build` and `/checkpoint` repeat, a phase at a time, and `/roadmap` again
+to split the next build.
+
+**Why it's shaped this way** (proposal 2026-12-15). The builds that failed
+built a mountain of infrastructure before I used any of it, from a plan that
+specified every phase at once and assumed it would all work: deal-hunter
+ended five of eight checkpoints with fix first, usecasebot's rescope voided
+eight planned tasks on day two, backrest's Build 3 finished one of sixteen.
+The ones that worked were small and fast. So the whole build is still
+considered up front, as one line per phase, but only the next phase is
+specified. Each phase ends in something I can use, or try myself to see it
+works, and what I notice doing that shapes the next phase's plan. /brief,
+/spec and /plan are gone: the goal replaced the brief, and the phase plan
+replaced both the spec and the up-front plan.
+
+**The goal is outcome plus constraints, and only constraints bind.**
+`GOAL.md` has three parts: the **outcome** in my words, with no how in it;
+**constraints**, which only I set, each quoting me (how things run today
+isn't one, and neither is a survey label or a default someone kept); and
+**worked examples** from my own life, each a situation and the result I want.
+Every word of an example narrows the solution, so they come from me, never
+invented. Everything else is a decision, recorded with its source (me quoted,
+my pick of an option, or Claude) and open to change.
+
+**A changed goal stops everything.** Anything I ask for that doesn't fit the
+outcome, breaks a constraint or adds a new kind of example is a question
+first: a new outcome or example goes back to `/discovery`, a changed
+constraint to `/explore`, which says what's built that's still worth keeping.
+No stage rewrites GOAL.md without me.
+
+Commit each document once it's settled. Every stage runs the review (below),
+which keeps `AUDIT.md`.
 
 ### `/oneshot` — the whole thing, one session, one approval
 
@@ -132,46 +160,44 @@ marked stated or inferred, the shape, the decisions I'd notice with defaults,
 and the to-do list. One approval, then it writes README.md (`## To do` +
 `## Design`) and builds straight through, ticking the list.
 
-It writes no BRIEF, SPEC or PLAN, so the dashboard tracks it as a quick
+It writes no GOAL, ROADMAP or PLAN, so the dashboard tracks it as a quick
 project: progress from the README's To do list, shipped when the list is
 done, something runs it, and git is clean and pushed. Running `/oneshot` in an
 existing quick project adds to its list.
 
-### `/discovery` — optional
+### `/discovery`
 
-A thinking partner, not an architect. It pushes on the idea, suggests
-reframes, and asks what problem is underneath. Early on it asks whether this
-already exists — searched, as two separate searches (commercial and
-open source), in my words and with the topic taken out — and what I already
-run that does part of it. That's the broad search; it writes its searches
-into DISCOVERY.md so `/explore` extends them rather than repeating (`023`). It works out
-whether this is one build or several, and names the problem as the decision it
-helps me make ("buy now or wait"), which opens DISCOVERY.md (`026`). Skip it when I can already describe
-"done" in one sentence.
+Starts by asking for the goal, then pushes on it: reframes, the problem
+underneath, and the worked examples it must solve, taken from my life. An
+example the goal doesn't cover means the goal is wrong. It asks the by-hand
+question of the goal — I do the job once and say each step and how long it
+took; the tool has to beat that (`026`: a build spent 30 minutes on an answer
+Google shows in two seconds). Early on it asks whether this already exists —
+two separate searches, commercial and open source, in my words and with the
+topic taken out — and what I already run that does part of it. Its searches
+go into DISCOVERY.md so `/explore` extends them (`023`). It works out whether
+this is one build or several.
 
-It records who originated each requirement. A requirement the agent argued me
-into stays visibly the agent's, because nothing downstream can recover the
-difference once it's lost.
+It shows me GOAL.md's exact text and waits for my yes. It records who
+originated each requirement: one the agent argued me into stays visibly the
+agent's, because nothing downstream can recover the difference once it's lost.
 
-### `/brief`
+### `/roadmap`
 
-Up to four targeted questions, one at a time, plus three that are always asked:
-**what's the smallest version I'd actually use**, **who looks at this and
-what should using it feel like**, and **how do I do this by hand today.**
-Scope only grows on its way to the brief, and if nobody asks about the
-experience, the first screen built becomes the design. For the by-hand one I
-do the job once and say each step and how long it took; the tool has to beat
-that time (`026`: a build spent 30 minutes on an answer Google shows in two
-seconds, and nothing compared them). The stakes aren't asked — they're fixed (personal).
+Splits the work into builds in order, each worth using on its own (one that
+isn't merges forward), and the current build into phases as checkbox lines in
+ROADMAP.md: `- [ ] **Phase 1 — <what I can use or try>.** Try it: <how>.
+Solves: E1.` The first phase is the smallest thing I'd use or try. Each line
+names the worked examples it solves; a foundation phase must leave every
+example solvable. Later builds get a line or two. `/build` may reword,
+reorder or cut later lines from what I noticed; `/roadmap` runs again to
+split the next build. The dashboard gates on ROADMAP.md and names the
+command, because a separate roadmap step once never ran (`012`).
 
-The brief ends with a **Later** list (wanted, not now) and a **Never** list
-(rejected). Cutting to the smallest version is what makes a project several
-builds, so when Later isn't empty, `/brief` writes or updates `ROADMAP.md`
-itself: `### Build N — <name>` per build, names being what I get, which the
-dashboard shows. There's no separate roadmap step, because a separate step
-was the one that never ran (`012`).
-
-If the brief can't fit in a paragraph, the scope is wrong.
+It also moves an older project over at its next stage: GOAL.md drafted from
+BRIEF.md and DISCOVERY.md for my approval (constraints only where I'm quoted,
+examples only ones I gave), unbuilt phases shrunk to a ROADMAP line each,
+done tasks kept. SPEC.md and BRIEF.md stay as history.
 
 ### `/explore`
 
@@ -179,15 +205,18 @@ The first step that touches the real world, before anything is designed.
 It starts with the platform: what's already covered, and which existing
 project already does something like this. Then it looks further — two
 separate searches, commercial and open source, starting from what
-`/discovery` already searched — and checks what each
-candidate actually does now, never from recall. A candidate that needs new
-stack stays in the running with its keep-alive cost stated.
+`/discovery` already searched — and checks what each candidate actually does
+now, never from recall. A candidate that needs new stack stays in the running
+with its keep-alive cost stated.
+
+Then it walks every worked example through each way still in the running; one
+that can't solve an example is out. It picks the shape (or offers me a real
+choice), and changes ROADMAP.md if what it found changes the phases.
 
 Findings are **CONFIRMED**, **WRONG**, **BLOCKED** (checkable, unchecked) or
 **BET** (unknowable without building). The line between the last two is the
 one that matters: needing an account or waiting a week for an export is
-BLOCKED, not a bet. `/spec` refuses to write anything while something is
-BLOCKED.
+BLOCKED, not a bet, and nothing is planned while something is BLOCKED.
 
 The failure this exists to prevent: asserting that a whole product category
 can't do something standard, and inventing a subsystem to route around a
@@ -199,162 +228,102 @@ otherwise it's labelled untested and left to my verdicts on real output
 (`025`). And loading a site once proves it can be reached, not that it will
 put up with the schedule (`033`).
 
-### `/spec`
-
-Picks the shape and writes the contract. Usually there's one obvious shape on
-the platform and that's a line; if there's a real choice, I pick. If anyone
-sees anything, it asks about look and feel rather than inventing one.
-
-Then `SPEC.md` — Purpose, Shape, Functional Requirements, Data Model,
-Interfaces, Human Surfaces, When it breaks, Verification Gates — and the
-project's `CLAUDE.md`. Proportion is the rule: every line has to change what
-gets built, no invented thresholds or failure catalogues, and a one-build app
-past about a dozen FRs has to say why (`011`). Requirements are
-`- [ ] **FR-3 — Name.** WHEN … THE SYSTEM SHALL …`; the dashboard shows the
-names. Any FR where a person does something names the screen it happens on —
-a row in a database is observable and nobody can use it.
-
-**One mark: `[ASSUMED]`** on anything I didn't say. Every rule, number, limit
-and cadence either quotes me or carries it; a number is never an obvious
-default, and keeps my units (`036`). A document is never a source —
-"DESIGN.md says so" is the agent's own writing. At the end, every `[ASSUMED]`
-item is listed with what I'd see if it's wrong, for me to keep or cut. One I
-keep through its own question takes my answer as its quote; one kept in the
-"keep all" bundle becomes `[ASSUMED, kept]`, a default `/build` may still
-question. That's what's left of the old five-tag provenance
-system: it makes a phantom requirement visible before it becomes a schema.
-
-It ends with **what would bite me**: the five situations most likely to go
-wrong in real use, each walked through the spec to see what actually happens
-to me. Five, because the cap keeps it about my life with the app rather than
-the spec's wording. This is the part of the old `/audit` that earned its
-place — fashion-bot's one useful finding (dedupe ignoring size) came from
-exactly this question.
-
-Three sections carry most of the weight downstream. **Shape** ends with a map
-of what runs, one line per part with its requests, model calls and messages
-per run. **Interfaces** gives each outside system (and me, as the one getting
-messages) its pattern: how fast what we read changes, the cadence that follows,
-requests per day and at what hours, one budget per site, and whether a person
-would do exactly that every day (`033`). **When it breaks** tells me about a
-failure the first time; delaying or hiding a notice needs my words (`024`).
-SPEC.md says what's true now: a change rewrites the line, and its history goes
-to BUILD-LOG.md (`030`).
-### `/plan`
-
-Run with `claude --permission-mode plan` — plan mode can't edit files.
-
-It asks first: **every decision the build will force that changes what I get
-or see**, as a survey with a recommended answer each, plus anything I have to
-do that needs nothing built (a sign-in, an account), and anything BRIEF.md
-doesn't ask for, with "next build" recommended. This is what used to happen one task at a time inside `/slice`;
-asking it all up front is what lets `/build` run without stopping.
-Technical choices with sensible defaults aren't asked — `/build` makes them
-and logs them.
-
-Then `PLAN.md`. **The order is the point.** An invalidating bet is proved
-first with the smallest real slice of code. Then the quickest real path to an
-answer for the decision DISCOVERY.md names — the simplest case, real at every
-stage, narrow not fake — ending with a stop where I judge whether the answer
-is accurate enough (`026`).
-That's for builds that evolve. When the real run happens once (a migration,
-a cutover), the early run is only a probe, and the full rehearsal is the last
-task, on frozen code: an early pass goes stale with every change after it
-(`019`).
-The scaffold is part of that first task, not its own (`014`). The first phase
-ends **deployed for real**: running on the platform, back by itself after a
-reboot, and a failed run reaches me. The last task writes the README and
-brings the docs in line with what was built. That's where `/deploy` and
-`/complete` went: steps that ran after "done" never ran.
-
-Tasks are checkboxes grouped into phases, each ending in
-`- [ ] /checkpoint — <phase>` right after the first live run of anything new,
-and at most about six tasks (`028`). A re-plan starts from what exists, each
-piece marked keep or remove, removal first, and never drops a checkpoint that
-hasn't run (`031`). A task carries **Fails if** only when its
-output has a measurable quality, and **`⏸ STOP`** only when it holds a
-decision that can't be settled until the build produces something. Most plans
-have no stops.
-
-I review the plan on my phone: how far down is the first end-to-end run, is
-anything I'd care about missing from the human-surface table, and does the
-ambiguity section show the spec was unclear somewhere. Fixing a plan costs
-seconds; fixing code costs hours.
-
 ### `/build`
 
-Builds a whole phase without stopping. The questions were asked at `/plan`,
-and a stop that carries no decision just costs me waiting (`013`) — "the best
-builds were the ones I got out of the way of".
+Plans the next phase, then builds it without stopping.
 
-It stops only at a `⏸ STOP` task, for something destructive,
+**Planning** happens in plan mode, one phase at a time: the first unticked
+ROADMAP.md line, at most about six tasks (`028`). It starts from what I
+noticed using or trying the last phase (CHECKPOINT.md), and a fix-first or
+re-plan verdict makes this phase the fix. It asks first: every decision the
+phase will force that changes what I get or see, anything I have to do that
+needs nothing built, and new scope, with "a later phase" recommended.
+Technical choices with sensible defaults aren't asked; it makes them and logs
+them.
+
+**The order is the point.** An invalidating bet is proved first with the
+smallest real slice of code. Then the quickest real path, real at every stage,
+narrow not fake. The scaffold is part of the first task (`014`). The first
+phase ends **deployed for real**: running on the platform, back by itself
+after a reboot, and a failed run reaches me. When the real run happens once
+(a migration, a cutover), the full rehearsal is the last task, on frozen code
+(`019`). Every phase ends in something I can use or try. A re-plan starts from
+what exists, each piece marked keep or remove (`031`). The last phase writes
+the README.
+
+PLAN.md holds **What runs** (one line per part with its requests, model calls
+and messages per run), **Outside systems** (each one's pattern: how fast what
+we read changes, requests per day and at what hours, one budget per site, and
+whether a person would do exactly that every day; `033`), **Decisions** (each
+with its source; none of them binds the way a constraint does), and the phases
+planned so far. Tasks carry **Fails if** only when output has a measurable
+quality, and **`⏸ STOP`** only for a decision that can't be settled until the
+build produces something. Each phase ends `- [ ] /checkpoint — Phase N`. The
+review reads the draft before I approve it.
+
+**Building** stops only at a `⏸ STOP` task, for something destructive,
 security-sensitive or outside the project, after two failed attempts at the
 same problem, when the plan is too wrong to guess past, for new scope
 (including what I ask for in chat; `029`), or when an outside system refuses
-us. Everything else it
-decides and logs in `BUILD-LOG.md` as
-`Ruling: what — why — what it costs if wrong`. A ruling that changes what I
-see takes the smallest option and is logged as a "decision that changes
-experience", listed first in the report. Each pass is logged with what it
-didn't cover, and goes stale when later work touches what it ran on. A gap
-only a live run can close makes that run the phase's last check: the phase
-isn't done until its output has been read (`028`). A ruling can change an
-`[ASSUMED, kept]` default, never a rule quoting me. The log is also its memory
-across context compaction.
+us. Everything else it decides and logs in `BUILD-LOG.md` as
+`Ruling: what — why — what it costs if wrong` (`013`: "the best builds were
+the ones I got out of the way of"). A ruling can change a decision sourced to
+Claude, never one quoting me. Each pass is logged with what it didn't cover,
+and goes stale when later work touches what it ran on (`028`).
 
 Per task: watch a new test fail first; never a model call for enumerable
 rules; evidence has to test the claim itself (a bug is real only if reality
 can produce it, an invented test input is a finding, test the reverse of
-every state change); tick, commit, log. A reader is built from a saved copy of the exact input it
-will get; a new kind of message to me runs into the log once before it sends.
+every state change); tick, commit, log.
 
-The phase ends by writing down what was decided in chat (`021`), so clearing
-the window for `/checkpoint` loses nothing. Then comes a **report written for
-learning**, built for a phone (`022`): real output first, worst example
-included, then what I can do now and which of the brief's Done items work,
-the rulings that change what I see (each beside a before/after sample and asked
-one at a time; `034`), what isn't tested for real, and one or two things worth
-understanding. Being involved taught me a
-lot; this keeps that without making me the bottleneck.
+The phase ends by writing down what was decided in chat (`021`), then a
+**report built for a phone** (`022`): real output first, worst example
+included, then what I can use or try now and exactly how, which worked
+examples it solves for real, the rulings that change what I see (`034`), and
+what isn't tested for real. Its last line tells me to use or try it, then
+clear the window and run `/checkpoint`.
 
 ### `/checkpoint` — fresh session
 
-`/build` checks each task against its own gate; nothing else asks **is what
-this phase built good enough to build the next one on?** — and a component
-passing its gate at 33% correct can hold up everything above it for weeks
-(`009`). `/checkpoint` runs the phase's output on real data and measures it,
-reads the code fresh and grades each problem by what it does to me, reviews
-the build's rulings, looks for patterns no task decided, and checks the rest
-of the plan still holds. Fresh session, because the one that built it
-inherited the assumptions it's meant to question. It recommends proceed, fix
-first, or re-plan; I decide. The report is built for a phone (`022`): every
-finding is labelled as a fix, a decision, a later task or a note, in plain
-words. The evidence goes in `CHECKPOINT.md`, and the decisions come as a tap-to-answer
-survey.
+It starts by asking what I noticed using or trying the phase — in chat, with
+no forced wait; if I haven't tried it yet it tells me how. What I say goes in
+CHECKPOINT.md in my words, outweighs its own findings, and is what the next
+phase is planned from.
 
-It also judges the whole build, not just the phase (`035`). Each thing I
-receive is weighed on what it actually produced and its time against the
-brief's By hand line, then kept, cut or moved to the next build; being asked
-for is no reason to keep it. `CHECKPOINT.md` carries a history of verdicts, and
-two fix-first verdicts in a row, or a fix count that isn't falling, means the
-whole build is weighed against the brief. It counts what came in outside the
-gates (FRs no brief line asks for, commits with no task, open enhancements
-about the project) and reads SPEC.md cold to check it says what runs now.
+Then it asks **is what this phase built good enough to build the next one
+on?** — a component passing its gate at 33% correct can hold up everything
+above it for weeks (`009`). It runs the phase's output and each worked example
+the phase claims on real data, reads the code fresh and grades each problem
+by what it does to me, reviews the rulings, looks for patterns no task
+decided, checks the rest of the roadmap still holds, and flags anything
+treated as binding that isn't a GOAL.md constraint. Fresh session, because the
+one that built it inherited the assumptions it's meant to question. It
+recommends proceed, fix first, or re-plan; I decide, and proceed ticks the
+phase in ROADMAP.md. Every finding is labelled as a fix, a decision, a later
+task or a note, and the decisions come as a tap-to-answer survey.
 
-### The audit — end of `/spec`, `/plan` and each `/checkpoint`
+It also judges the whole build (`035`). Each thing I receive is weighed on
+what it actually produced against DISCOVERY.md's By hand line, then kept, cut
+or moved to the next build. Two fix-first verdicts in a row, or a fix count
+that isn't falling, means the whole build is weighed against GOAL.md.
 
-Everything else in the pipeline asks whether I'd be happy with less. The
-audit asks whether there's a good idea here being done the wrong way, and
-whether what I'll get is worth the effort. A subagent with none of the
-conversations (`commands/audit.md`) reads every document, the build log and
-its own earlier reports, searches for a better way itself, and says **no
-objection**, **a better way** (named concretely) or **don't build this**.
-Cutting scope isn't its job. It runs at all three because a convoluted idea
-often only shows once the spec, the plan or the build log spells it out
+### The review — after every stage
+
+A subagent with none of the conversations (`commands/audit.md`) reads GOAL.md
+first, then every document, the build log and its own earlier reports. It
+asks four questions: does this still deliver the outcome; does it respect
+every constraint, and is anything treated as one I never set; does it solve
+every worked example (walked through, or run once there's code); and is there
+a simpler way that gets the same or more, searched for itself. It says **no
+objection**, **a better way** (named concretely) or **don't build this**, with
+at most three findings. Cutting scope isn't its job.
+
+It runs after `/discovery`, `/roadmap` and `/explore`, on each phase's plan in
+`/build`, at each `/checkpoint`, and on added scope before the new work starts,
+because a convoluted idea often only shows once something spells it out
 (`039`). The session that ran it shows its report word for word, first, and
-asks about every finding, even ones it disagrees with. Its reports and my
-answers go in `AUDIT.md`, so it doesn't raise what I've already overruled
-unless something has changed.
+asks about every finding. Its reports and my answers go in `AUDIT.md`, so it
+doesn't raise what I've already overruled unless something has changed.
 
 ### `/stuck`
 
@@ -362,7 +331,7 @@ Root cause before any fix: read the whole error, find something similar that
 works and list every difference, and find which hand-off breaks instead of
 guessing. Then what was expected, what happened, two approaches, one
 recommended. A third failed fix means the design is wrong, not the fix — go
-back to the spec or plan rather than forcing the code to comply.
+back to the plan rather than forcing the code to comply.
 
 ---
 
@@ -386,14 +355,17 @@ step:
 
 - **A skipped step doesn't gate.** A missing doc only counts as the next step
   when no later doc exists. Gaps are listed under `skipped` in `--json`.
-  `DESIGN.md` from the old pipeline is listed in `docs` but isn't a step.
-- **`[ASSUMED]` gates the plan.** Unruled items stop a project at the spec
-  stage until there's a PLAN.md; after that they're a warning.
-  `[ASSUMED, kept]` is ruled on and doesn't count.
+  `BRIEF.md`, `SPEC.md` and `DESIGN.md` from older pipelines are listed in
+  `docs` but aren't steps; BRIEF.md stands in for GOAL.md and ROADMAP.md, and
+  a missing GOAL.md is a warning that the next command drafts one.
+- **No PLAN.md, or every task in it ticked, while a phase is left** shows as
+  plan: `/build` plans the next phase.
 - **A finished phase with no `/checkpoint` line** shows as checkpoint due
   before the next phase starts, in plans that use checkpoint lines (`031`).
-- **Built means every FR in SPEC.md is ticked.** PLAN.md's ticks decide it
-  only when the spec has no FRs. Built is done; a missing README is a warning.
+- **Built means every phase in ROADMAP.md is ticked** and PLAN.md has nothing
+  left. Older projects with no phases: every FR in SPEC.md ticked, else every
+  PLAN.md task. Built is done; a missing README is a warning, and a later
+  build in ROADMAP.md is pointed to.
 - **Deployed** is any of: a compose file, a systemd unit or crontab line that
   runs something from the project's folder, or a workflow publishing GitHub
   Pages.
@@ -409,7 +381,7 @@ step:
 ~/projects/<app>/
   README.md        what it is, how to run it, where data lives, what to back up
   CLAUDE.md        project rules and hard constraints
-  BRIEF.md  EXPLORE.md  SPEC.md  PLAN.md  BUILD-LOG.md   (ROADMAP.md, DISCOVERY.md)
+  GOAL.md  ROADMAP.md  EXPLORE.md  PLAN.md  BUILD-LOG.md   (DISCOVERY.md, AUDIT.md, CHECKPOINT.md)
   compose.yml      from the platform's templates
   Dockerfile
   ops/systemd/     timer + service, for a scheduled job
@@ -431,17 +403,17 @@ Targeted runs (`uv run pytest tests/test_x.py`) stay serial.
 
 ## Phone vs desk
 
-**Phone** for decisions: ideation, brief and spec review, answering `/plan`'s
-questions, reading phase reports, kicking off `/build` on a stack the agent
+**Phone** for decisions: ideation, goal and roadmap review, answering a phase
+plan's questions, trying what a phase built, reading phase reports, kicking off `/build` on a stack the agent
 knows well. **Desk** for anything that needs eyes: large diffs, a stack being
 used for the first time, anything visual, confusing debugging. Don't eyeball a
 real diff on a five-inch screen — it produces false confidence, not review.
 
 ## Model selection
 
-- **Opus** for discovery, spec and plan, `/checkpoint`, and hard debugging —
+- **Opus** for discovery, roadmap, phase planning, `/checkpoint`, and hard debugging —
   where judgment matters more than speed.
-- **Sonnet** for `/build` on a settled plan — the plan carries the design.
+- **Sonnet** for building a phase once its plan is approved — the plan carries the design.
 - **Opus for `/build`** when a phase has stalled twice and `/stuck` hasn't
   resolved it.
 - **Local Ollama** for bulk text in apps — classification, extraction,
@@ -483,13 +455,13 @@ finding that invalidates the plan as a note instead of reordering the plan.
 
 Bin collection reminder: a Telegram message the night before bin day. A
 review of the spec found "must handle multiple households" — not in the
-brief. It had grown out of one passing line, "my partner should get it too",
+goal. It had grown out of one passing line, "my partner should get it too",
 into a household data model, a settings screen and per-household scheduling,
 for a feature that needed one more chat ID in an environment variable. Struck
 in two minutes while it was still a sentence. It was caught by the old `/audit`
-reading the spec cold, not by the session that wrote it (`039`). The
-`[ASSUMED]` mark makes such a line visible; a reader who isn't attached to it
-is what questions it.
+reading the spec cold, not by the session that wrote it (`039`). Only my
+constraints bind, and every other line carries its source, which makes such a
+line visible; a reader who isn't attached to it is what questions it.
 
 ## Worked example: the nag that didn't need building
 
