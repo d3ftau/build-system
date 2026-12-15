@@ -1,6 +1,6 @@
 # Enhancement: moving a project over turns the user's past solutions into constraints
 
-**Status: OPEN (diagnosed, no fix written)** (recorded 2026-12-15, krs-one, the first /roadmap run under the
+**Status: OPEN (P1–P3 landed 2026-12-15 in `roadmap.md`'s moving-over step and `discovery.md`'s solution test; P4 not done)** (recorded 2026-12-15, krs-one, the first /roadmap run under the
 12-15 pipeline). Greg, on the GOAL.md draft:
 
 > *"The constraints are far too specific. Other than own hardware everything is just offering solutions about

@@ -69,7 +69,12 @@ moves over at its next stage, this one or whichever comes first:
   or ROADMAP.md; constraints only where a line quotes me saying it must hold;
   worked examples only ones I gave. Old "hard rules", `[ASSUMED, kept]` lines
   and survey labels are decisions, not constraints. If there are no examples
-  of mine, ask me for them. Show me the draft and wait for my yes.
+  of mine, ask me for them. Before showing me the draft, test it the way
+  `~/.claude/commands/discovery.md`'s "test it for solutions" does: group my
+  quotes by concern, one constraint per concern with no how, and list beside
+  it what became a decision, each with its quote. Ask me about any that
+  could go either way, with no "(Recommended)". Show me the draft and wait
+  for my yes.
 - If none of the current build is built yet, its old design and phases are
   my ideas, not a plan: move the old docs into `history/` and go to /explore,
   which reads them only after its own pick.
