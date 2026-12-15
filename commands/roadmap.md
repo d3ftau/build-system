@@ -70,8 +70,11 @@ moves over at its next stage, this one or whichever comes first:
   worked examples only ones I gave. Old "hard rules", `[ASSUMED, kept]` lines
   and survey labels are decisions, not constraints. If there are no examples
   of mine, ask me for them. Show me the draft and wait for my yes.
-- The current build's phases become ROADMAP.md phase lines: done ones ticked,
-  the rest one line each. Only the next phase gets planned in detail, by
+- If none of the current build is built yet, its old design and phases are
+  my ideas, not a plan: move the old docs into `history/` and go to /explore,
+  which reads them only after its own pick.
+- Otherwise the current build's phases become ROADMAP.md phase lines: done
+  ones ticked, the rest one line each. Only the next phase gets planned in detail, by
   /build. PLAN.md keeps the tasks already done; unbuilt later phases in it
   shrink to their ROADMAP.md line.
 - SPEC.md and BRIEF.md stay as history. Nothing reads them from now on.

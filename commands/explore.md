@@ -3,10 +3,15 @@ that comes in section 7. Quote GOAL.md's outcome at the top of what you show
 me. No GOAL.md but older documents? Do `~/.claude/commands/roadmap.md`'s
 "Moving an older project over" first. No plan and no code here.
 
-**Only GOAL.md binds.** DISCOVERY.md, an older ROADMAP.md, and the /discovery
-chat if it's still in this session are notes: use what helps and test it like
+**Only GOAL.md binds.** DISCOVERY.md's notes, and the /discovery chat if
+it's still in this session, are notes: use what helps and test it like
 anything else. If this session holds that chat, say in one line that a fresh
 one would design more freely, and carry on unless I stop you.
+
+**Earlier designs are held back too.** An older ROADMAP.md, EXPLORE.md,
+BRIEF.md, SPEC.md, PLAN.md or design notes (in the root, `history/` or
+`docs/`) are my ideas and earlier Claude's: read them only in section 7, with
+`## Held back`. Facts they measured can be reused there or checked again.
 
 **You design first, then we design together.** Sections 1–6 are yours alone:
 design as if I'd said nothing about how. Your pick goes in writing before you
@@ -135,7 +140,7 @@ stays as written, whatever happens next.
 
 ## 7. Then my ideas
 
-Now read DISCOVERY.md's `## Held back`. Show me your pick in a few lines and
+Now read DISCOVERY.md's `## Held back` and any earlier designs. Show me your pick in a few lines and
 ask one open question in chat: anything I had in mind that this missed? Work
 through each idea of mine that your pick doesn't already cover, with me:
 research it like any candidate (sections 3–5) and walk the examples through

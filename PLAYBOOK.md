@@ -240,7 +240,7 @@ through each; one that can't solve an example is out. It picks one and writes
 it down as **Claude's pick (before Greg's ideas)**, saying what each part rests
 on: tried, documented, or only reasoned. Only reasoned, with another way still
 in the running, makes a **try-out**: the ways, the real data, what decides.
-Only then does it read my held-back ideas and ask what else I had in mind;
+Only then does it read my held-back ideas, and any earlier design of the project, and ask what else I had in mind;
 each is researched like any candidate, and where its pick is better it says
 so. An idea of mine that survives without clearly winning joins the try-out,
 so a trial settles it rather than an argument. The chosen shape says
