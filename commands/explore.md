@@ -128,7 +128,13 @@ that's a decision about whether to start).
 End with what this rules in and out: what the platform covers, candidates
 still viable with any new stack they'd add, each one eliminated with the
 finding that killed it, the shape chosen, and the walk-through of each
-example. /build plans the first phase from that.
+example.
+
+Last, **the map** of the chosen shape, as `## Map`, the final section of
+EXPLORE.md, and shown to me with the shape: one line per part, what starts
+it, what it reads, per run how many requests, model calls and messages it
+makes, and which ROADMAP.md phase builds it. It covers the whole build, not
+just the first phase. /build plans the first phase from all of that.
 
 Then run the review as `~/.claude/commands/audit.md`'s "Launching it" says,
 commit, and end with the next step: /build.

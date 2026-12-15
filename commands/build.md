@@ -104,9 +104,12 @@ through the plan, step by step from my side. One it can't solve means the
 plan is wrong.
 
 **The plan you show me**, short enough for a phone:
+- **The map** first, before any task: PLAN.md's What runs, or EXPLORE.md's
+  map for the first phase (an older project with neither: draw it from what
+  exists). One line per part, what starts it, what it reads, per run how many
+  requests, model calls and messages it makes, and which phase builds it. Mark
+  what this phase adds, changes or removes.
 - The phase's tasks, as they'll go in PLAN.md (below).
-- **What runs**: one line per part, what starts it, what it reads, and per run
-  how many requests, model calls and messages it makes.
 - **Outside systems**, if any (a site, an API, a device, and me as the one
   getting messages): what it reads and how fast that changes; requests per
   day, at which hours, each page reached the way a person would reach it; one
@@ -126,8 +129,8 @@ Before you show me, run the review as `~/.claude/commands/audit.md`'s
 the review's report first.
 
 **Once I approve**, write it down and commit, then build:
-- PLAN.md. First line `# PLAN — Build N: <name>`. Sections `## What runs`,
-  `## Outside systems` and `## Decisions` (rewrite the line a change
+- PLAN.md. First line `# PLAN — Build N: <name>`. Sections `## What runs`
+  (the map, as approved), `## Outside systems` and `## Decisions` (rewrite the line a change
   replaces; history goes to BUILD-LOG.md), then one `## Phase N — <name>`
   per phase planned so far, each task a checkbox line,
   `- [ ] **T3 — <what it delivers>.**`, with the files it touches and, only

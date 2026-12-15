@@ -211,7 +211,10 @@ with its keep-alive cost stated.
 
 Then it walks every worked example through each way still in the running; one
 that can't solve an example is out. It picks the shape (or offers me a real
-choice), and changes ROADMAP.md if what it found changes the phases.
+choice), and changes ROADMAP.md if what it found changes the phases. It
+ends with **the map** of that shape: one line per part, what starts it, what
+it reads, per run how many requests, model calls and messages it makes, and
+which phase builds it.
 
 Findings are **CONFIRMED**, **WRONG**, **BLOCKED** (checkable, unchecked) or
 **BET** (unknowable without building). The line between the last two is the
@@ -251,8 +254,9 @@ after a reboot, and a failed run reaches me. When the real run happens once
 what exists, each piece marked keep or remove (`031`). The last phase writes
 the README.
 
-PLAN.md holds **What runs** (one line per part with its requests, model calls
-and messages per run), **Outside systems** (each one's pattern: how fast what
+Each phase's plan opens with the map, so I see what will run before how it
+gets built, with what this phase adds or changes marked. PLAN.md holds it as
+**What runs** (carried from EXPLORE.md's map, kept true as things change), **Outside systems** (each one's pattern: how fast what
 we read changes, requests per day and at what hours, one budget per site, and
 whether a person would do exactly that every day; `033`), **Decisions** (each
 with its source; none of them binds the way a constraint does), and the phases
