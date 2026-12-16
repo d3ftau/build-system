@@ -24,7 +24,8 @@
   the runtime behind the gate, that reason no longer applied, and nothing re-ran the comparison.
 - Section 9 then defended the pick: "no reason to switch: Hermes already holds the scout, cards, taste loop and
   buttons". The same document had decided Hermes starts fresh. Sunk cost, contradicting the design.
-- The outside review (`039`) kept "Hermes at home" without asking whether it had been compared.
+- The outside review (`039`) endorsed it: "the reasons hold for Hermes over OpenClaw". It weighed only the two that
+  section 3 had named, and its own searches were about the gate and the exit proxy, none about runtimes.
 
 ## The failure modes
 
@@ -38,6 +39,7 @@
 4. **A category's search uses the goal's words and the incumbent's name,** never "<leader> alternatives" or the
    part's generic name. `020` fixed this for the whole-job search, not for each category.
 5. **Sunk cost ("it already holds…") justifies the pick in writing,** and the review doesn't flag it.
+6. **The review checks the choice among the candidates it's handed,** not whether the candidate list was complete.
 
 ## Candidate fixes (not prescriptions)
 
@@ -48,7 +50,8 @@
 - **P3:** An elimination names the reason it rests on. When the shape removes that reason, the candidate is back
   in.
 - **P4:** `audit.md` asks, for each part the build depends on: compared against alternatives on the shape's needs,
-  or kept because the user already runs it? Any "it already has X" in the reasoning is flagged as sunk cost.
+  or kept because the user already runs it? It runs its own "<chosen tool> alternatives" search rather than weighing
+  only the candidates the document names. Any "it already has X" in the reasoning is flagged as sunk cost.
 
 ## Evidence
 
