@@ -78,7 +78,7 @@ findings, and the next phase is planned from it.
    still rest on decisions that hold? Which earlier passes does it rely on,
    and has anything they ran on changed since? If the real run happens once,
    does the plan still end with the full rehearsal on frozen code? A plan or
-   re-plan without it is **re-plan**. Anything in CLAUDE.md or PLAN.md treated as binding that
+   re-plan without it is **re-plan**. Anything in the project's CLAUDE.md or PLAN.md treated as binding that
    isn't a GOAL.md constraint is a finding. Then read PLAN.md's What runs
    cold: from it alone, say what runs. Anything the code or log contradicts,
    and any line telling history rather than what's true now, is a decision.

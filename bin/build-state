@@ -247,6 +247,18 @@ def committed(root: Path, name: str) -> bool:
     return r.returncode == 0 and bool(r.stdout.strip())
 
 
+HARD_RULES = re.compile(r"^#{1,6}\s*hard rules\b", re.I | re.M)
+
+
+def hard_rules_warning(root: Path) -> str | None:
+    """Old /spec wrote numbered "Hard rules" into CLAUDE.md; nearly all were decisions, not Greg's (2026-12-19)."""
+    text = read(project_root(root), "CLAUDE.md")
+    if text and HARD_RULES.search(text):
+        return ("CLAUDE.md still has a Hard rules list. Only GOAL.md's constraints bind: the next move-over or"
+                " /checkpoint moves the rest out as decisions.")
+    return None
+
+
 def git_state(root: Path, name: str) -> str | None:
     """Return a warning if the artifact is uncommitted, else None."""
     def git(*argv: str) -> subprocess.CompletedProcess[str]:
@@ -601,6 +613,8 @@ def render(report: Report, root: Path, style: Style) -> None:
         git_warning = git_state(root, artifact)
         if git_warning:
             warnings.append(git_warning)
+    if w := hard_rules_warning(root):
+        warnings.append(w)
 
     for warning in warnings:
         out("\n" + style.dim("— " + warning) + "\n")
@@ -618,6 +632,8 @@ def facts(report: Report, root: Path) -> dict:
     warnings = list(report.warnings)
     if artifact and (w := git_state(root, artifact)):
         warnings.append(w)
+    if w := hard_rules_warning(root):
+        warnings.append(w)
     project = project_root(root)
     quickie = report.stage == "quickie" or (report.stage == "done" and not docs)
     present = [n for n in PIPELINE if (root / n).exists()]
@@ -626,6 +642,7 @@ def facts(report: Report, root: Path) -> dict:
     return {
         # "quickie" = outside the pipeline: progress comes from README.md's "## To do" list.
         "track": "quickie" if quickie else "pipeline",
+        "hard_rules": hard_rules_warning(root) is not None,
         "todo": readme_todo(read(project, "README.md") or "") if quickie else [],
         "deployments": deployments(project),
         # Pipeline steps passed over: an earlier doc missing while a later one exists.

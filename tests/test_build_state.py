@@ -239,6 +239,19 @@ class Quickie(unittest.TestCase):
         self.assertEqual(s["skipped"], ["GOAL.md"])  # EXPLORE.md is next, not skipped
         self.assertTrue(any("No GOAL.md" in w for w in s["warnings"]))
 
+    def test_hard_rules_in_claude_md_are_flagged(self):
+        self.r.write("README.md", "# App\n")
+        self.r.write("CLAUDE.md", "# app\n\n## Hard rules\n1. **Never buy anything.**\n")
+        self.r.commit()
+        s = self.r.state()
+        self.assertTrue(s["hard_rules"])
+        self.assertTrue(any("Hard rules" in w for w in s["warnings"]))
+        # Reverse: once the list moves out, the flag clears; a rule mentioned in prose isn't a list.
+        self.r.write("CLAUDE.md", "# app\n\nStack: Python. No hard rules here.\n")
+        s = self.r.state()
+        self.assertFalse(s["hard_rules"])
+        self.assertFalse(any("Hard rules" in w for w in s["warnings"]))
+
     def test_shipped_needs_deployed_clean_pushed_and_todo_ticked(self):
         self.r.write("README.md", "# Proj\n\n## To do\n\n- [x] First\n- [ ] Second\n\n## Other\n\n- [ ] not a to-do\n")
         self.r.commit()

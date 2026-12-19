@@ -43,6 +43,11 @@ the lines after it, or cut one; say what changed and why. If what I noticed
 points somewhere worse than the plan, say so and why before planning from
 it. If /checkpoint said fix first or re-plan, this phase is that.
 
+**A rule in the way is a question.** When a rule in the project's CLAUDE.md,
+PLAN.md's Decisions or a ruling is what makes the simple way impossible, here
+or mid-task, stop and ask me whether it holds before building anything
+around it. Workarounds for rules nobody questioned are where builds got big.
+
 **Proportion.** About six tasks at most, and as few as the phase needs: one
 is fine when the phase exists to find something out. Size
 each task as the smallest unit with its own test that's worth checking
@@ -153,12 +158,14 @@ the review's report first.
 - On the first phase, the project's CLAUDE.md: stack, platform services and
   any stack added (with why), where data lives, that no devbox-specific path,
   IP or hostname goes in code (it comes from an environment variable), that
-  only GOAL.md's constraints bind and every other rule is a decision in
-  PLAN.md with its source, and this line verbatim: "Tests may never be
+  only GOAL.md's constraints (and my `~/.claude/CLAUDE.md`) bind and every
+  other rule is a decision in PLAN.md with its source, and this line
+  verbatim: "Tests may never be
   skipped, xfailed, or deleted to make a gate pass. If a test fails, fix the
   code — or tell me the test is wrong and why. Reducing coverage to go green
   is a failure, not a fix. Never add to .claude/known-failing-checks — only
-  the user does."
+  the user does." No rules section: small calls get settled while building,
+  in PLAN.md's Decisions, not written up front as rules.
 - AUDIT.md, as audit.md says, and ROADMAP.md if it changed.
 
 ## Run the phase without stopping

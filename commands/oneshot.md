@@ -60,9 +60,10 @@ format matters:
   re-arguing it in three months.
 
 Don't create GOAL.md, ROADMAP.md, PLAN.md or the other pipeline docs: their
-presence moves the project onto the pipeline track. If the project needs hard
-rules a future session must not break, put them in a short CLAUDE.md, with
-this line verbatim: "Tests may never be skipped, xfailed, or deleted to make a
+presence moves the project onto the pipeline track. No rules list in a
+CLAUDE.md: small calls are settled as you build. If a future session needs
+the stack or where data lives, put them in a short CLAUDE.md, with this line
+verbatim: "Tests may never be skipped, xfailed, or deleted to make a
 gate pass. If a test fails, fix the code — or tell me the test is wrong and
 why. Reducing coverage to go green is a failure, not a fix. Never add to
 .claude/known-failing-checks — only the user does."
