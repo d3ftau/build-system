@@ -8,6 +8,13 @@
 input=$(cat)
 threshold=${CTX_WARN_TOKENS:-200000}
 
+# Save the usage limits for the desk buddy (~/projects/china-panel/scripts/claude_buddy.py). Absent until the
+# session's first API reply; temp file + rename so a reader never sees half a file.
+rl=$(printf '%s' "$input" | jq -c '.rate_limits // empty' 2>/dev/null)
+if [ -n "$rl" ]; then
+  mkdir -p ~/.cache && printf '%s' "$rl" > ~/.cache/claude-usage.json.$$ && mv ~/.cache/claude-usage.json.$$ ~/.cache/claude-usage.json
+fi
+
 model=$(printf '%s' "$input" | jq -r '.model.display_name // "?"')
 dir=$(printf '%s' "$input" | jq -r '.workspace.current_dir // .cwd // ""')
 tokens=$(printf '%s' "$input" | jq -r '
