@@ -25,11 +25,10 @@ decision the plan didn't settle: make it a logged ruling if it's cheap to undo,
 and stop and ask if it's expensive to undo or changes what I'd see in a way I
 haven't been shown.
 
-**A changed goal stops everything.** If anything I ask for doesn't fit
-GOAL.md's outcome, breaks a constraint or adds a new kind of example, stop and
-ask whether the goal has changed. A new outcome or example goes back to
-/discovery; a changed constraint to /explore, which says what's built that's
-still worth keeping. No stage rewrites GOAL.md without me.
+**A changed goal stops everything:** a request that doesn't fit GOAL.md's
+outcome, breaks a constraint or adds a new kind of example means ask whether
+the goal changed (new outcome or example: /discovery; changed constraint:
+/explore). No stage rewrites GOAL.md without me.
 
 ## Plan the next phase
 
@@ -55,8 +54,7 @@ separately; fold setup, config and docs into the task whose deliverable needs
 them. Plan this phase only. Later phases stay one line in ROADMAP.md until
 their turn.
 
-**Ask me first**, with AskUserQuestion, your recommended answer first, marked
-"(Recommended)", each question readable on its own, at most 4 a call:
+**Ask me first**, as a survey:
 - every decision this phase forces that changes what I get or see and no
   obvious default settles: a policy, a case nobody named, what a message says,
   what gets kept or thrown away;
@@ -124,10 +122,9 @@ plan is wrong.
 - The phase's tasks, as they'll go in PLAN.md (below).
 - **Outside systems**, if any (a site, an API, a device, and me as the one
   getting messages): what it reads and how fast that changes; requests per
-  day, at which hours, each page reached the way a person would reach it; one
-  daily budget per site shared by every job; for me, the most messages a
-  day. Would a person do exactly this, at this rate and these hours, every
-  day? If not, change the pattern.
+  day, at which hours, each page reached the way a person would reach it
+  (`~/projects/platform/docs/browsing.md`); one daily budget per site shared
+  by every job; for me, the most messages a day.
 - **Who touches what**: each screen, message or notification this phase adds,
   and for every table holding my data, a way in that isn't SQL.
 - **Decisions** made for this phase, each with its source: my words quoted,
@@ -198,8 +195,8 @@ Only these stop you:
   giving it the request), then ask: this phase, a later phase (a ROADMAP.md
   line, recommended), or don't build it. A one-line fix inside the current
   task stays in it. Scope that doesn't fit the goal is a goal change.
-- **A refusal from an outside system** (403, 429, CAPTCHA, a challenge page):
-  stop every request to it and reopen its lines in PLAN.md's Outside systems.
+- **A refusal from an outside system** (`~/.claude/CLAUDE.md`, "Browsing
+  sites"): reopen its lines in PLAN.md's Outside systems.
 
 ## Rulings, not stalls
 
@@ -275,11 +272,9 @@ phase that the repo doesn't hold, and put each where it belongs:
 Record what I said and what was measured, not your verdict on your own work.
 Commit it.
 
-**The report.** I read it on my phone. Write it for someone learning, in plain
-language: no function or file names where a description will do, and any
-unavoidable term explained the first time. Label items, don't number
-sections: `W1`… what works, `R1`… rulings, `U1`… untested, so "R2 change"
-can't be misread.
+**The report**, for someone learning, in plain language: no function or file
+names where a description will do, any unavoidable term explained the first
+time. Labels: `W1`… what works, `R1`… rulings, `U1`… untested.
 
 - **Real output first**: a few real samples of what I'll get (messages,
   pages, rows), including the worst one.
@@ -303,15 +298,9 @@ can't be misread.
   check` tail in BUILD-LOG.md. If anything failed, show the failure in full
   here.
 
-**Then ask, as a survey** with AskUserQuestion, never as a question buried in
-the text:
-- each `R` ruling, one per question and never bundled, keep or change, with
-  your choice first, marked "(Recommended)". Each question says what it's
-  about, since the dialog may hide the report;
-- anything else you need from me (push, a cost, a manual step).
-
-At most 4 questions a call; ask the rest in further calls. If I change a
-ruling, make the change, run its checks, and log it as my ruling before the
+**Then ask, as a survey:** each `R` ruling, one per question, keep or change;
+and anything else you need from me (push, a cost, a manual step). If I change
+a ruling, make the change, run its checks, and log it as my ruling before the
 handoff.
 
 **End with the next step as the last line**: use or try it, as W says, then

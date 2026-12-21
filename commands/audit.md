@@ -39,8 +39,7 @@ everything is judged against, not the documents written in between. Then
 read in full whichever exist: EXPLORE.md, ROADMAP.md, PLAN.md
 (and the draft you were given), CLAUDE.md, BUILD-LOG.md, CHECKPOINT.md and
 AUDIT.md, and DISCOVERY.md (notes: nothing in it binds). Also
-`~/projects/platform/PLATFORM.md` and `~/.claude/CLAUDE.md` (my standing
-rules). Never conversations.
+`~/projects/platform/PLATFORM.md`. Never conversations.
 
 Be ruthless. These documents were written by sessions that wanted to build
 it, and nothing already written or built counts in its favour. Four

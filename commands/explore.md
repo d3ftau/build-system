@@ -54,9 +54,8 @@ nothing better exists.
 
 ## 3. What else could solve this?
 
-Search, don't recall: you aren't current on what's out there. (An older
-DISCOVERY.md's **Existing tools** section is a head start, never the whole
-search.)
+Search per `~/.claude/CLAUDE.md`'s research rules. (An older DISCOVERY.md's
+**Existing tools** section is a head start, never the whole search.)
 
 **The whole job first.** Write it in one sentence with the goal's domain
 taken out ("research a question across many web sources and write a cited
@@ -82,17 +81,16 @@ another login, another thing to update — so the trade is visible, not hidden.
 
 ## 4. What do they actually do now?
 
-Go and look: current feature pages, API docs, pricing tiers, changelogs.
-**Never answer from recall.** For each candidate that's still in the running:
+Go and look: current feature pages, API docs, pricing tiers, changelogs. For
+each candidate that's still in the running:
 
 - Does the capability exist, and on which tier?
 - Reachable by API, or UI only? This usually decides the architecture.
 - What does the cheapest usable tier really allow?
 - What does the real data contain?
-- For a site or API the build will hit on a schedule: one load proves it can
-  be reached, not that it will put up with the schedule. Note how existing
+- For a site or API the build will hit on a schedule: note how existing
   tools read it and at what rate. Whether it tolerates ours stays a BET until
-  the first scheduled run.
+  the first scheduled run (`~/projects/platform/docs/browsing.md`).
 
 Mark every finding **documented** or **observed working**. Never write "no X
 can do Y" without evidence — concluding a category can't do something
@@ -102,9 +100,9 @@ A candidate that lacks the domain-specific parts isn't out for that alone.
 Ask whether it could do the core with those parts added, and compare the cost
 of adding them against the cost of building everything else.
 
-A "nothing fits" verdict lists, beside it, the literal queries it rests on and
-names the most general one. If every query uses the goal's own domain words,
-the verdict isn't allowed yet: run the generic one first.
+A "nothing fits" verdict names the most general of its Searched: queries. If
+every query uses the goal's own domain words, the verdict isn't allowed yet:
+run the generic one first.
 
 ## 5. Claims about model judgment
 
@@ -144,10 +142,8 @@ Now read DISCOVERY.md's `## Held back` and any earlier designs. Show me your pic
 ask one open question in chat: anything I had in mind that this missed? Work
 through each idea of mine that your pick doesn't already cover, with me:
 research it like any candidate (sections 3–5) and walk the examples through
-it. My idea carries weight for its reasons, not for being mine. Where your
-pick is better, say so plainly and why, and shut mine down if it deserves
-it. Switch only for a reason you can state; if the final shape is mostly
-mine, say what beat your pick. An idea of mine that survives but doesn't
+it. Shut mine down if it deserves it; if the final shape is mostly mine, say
+what beat your pick. An idea of mine that survives but doesn't
 clearly beat yours joins the try-out, so a trial settles it, not an argument.
 
 If a choice is left that changes what I'd get or what it costs to run, give
@@ -193,8 +189,7 @@ the phases from it and adds which phase builds each part.
 Then run the review as `~/.claude/commands/audit.md`'s "Launching it" says,
 commit, and end with the next step: /roadmap.
 
-**A changed goal stops everything.** If anything I ask for doesn't fit
-GOAL.md's outcome, breaks a constraint or adds a new kind of example, stop and
-ask whether the goal has changed. A new outcome or example goes back to
-/discovery; a changed constraint to /explore. No stage rewrites GOAL.md
-without me.
+**A changed goal stops everything:** a request that doesn't fit GOAL.md's
+outcome, breaks a constraint or adds a new kind of example means ask whether
+the goal changed (new outcome or example: /discovery; changed constraint:
+/explore). No stage rewrites GOAL.md without me.

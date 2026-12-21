@@ -94,11 +94,10 @@ moves over at its next stage, this one or whichever comes first:
 
 Run the review as `~/.claude/commands/audit.md`'s "Launching it" says. Then
 show me the roadmap. Ask the real choices (an order, a merge, a build to drop)
-with AskUserQuestion, your pick first, marked "(Recommended)". Commit it with
+as a survey. Commit it with
 AUDIT.md (and EXPLORE.md's map), and end with the next step: /build.
 
-**A changed goal stops everything.** If anything I ask for doesn't fit
-GOAL.md's outcome, breaks a constraint or adds a new kind of example, stop and
-ask whether the goal has changed. A new outcome or example goes back to
-/discovery; a changed constraint to /explore. No stage rewrites GOAL.md
-without me.
+**A changed goal stops everything:** a request that doesn't fit GOAL.md's
+outcome, breaks a constraint or adds a new kind of example means ask whether
+the goal changed (new outcome or example: /discovery; changed constraint:
+/explore). No stage rewrites GOAL.md without me.

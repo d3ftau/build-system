@@ -8,8 +8,8 @@ costs little. Scale everything to that.
 
 ## 1. Understand, then check it's really small
 
-Read `~/projects/platform/PLATFORM.md`, `~/.claude/CLAUDE.md`, and anything
-already in the current directory. If README.md here already has a `## To do`
+Read `~/projects/platform/PLATFORM.md` and anything already in the current
+directory. If README.md here already has a `## To do`
 list, this is a change to an existing quick project: work out what the
 request adds to it.
 
@@ -33,8 +33,7 @@ instead, and stop, if any of these hold:
 Short — a screen on my phone, not a document:
 
 - **What it does**, in two sentences.
-- **Constraints**, each marked **stated** (I said it) or **inferred** (you did),
-  so I can strike the inferred ones.
+- **Constraints**, marked stated or inferred.
 - **Shape**: what it's built from, and which platform services it uses. Any
   stack beyond the platform gets one line on why. A model call names the fuzzy
   judgment that needs it; anything with enumerable rules is code.
@@ -90,5 +89,5 @@ When every item is ticked:
 2. Report: what I can do now and how to see it, every ruling ("you'd notice"
    first) labelled `R1`, `R2`…, one or two things worth understanding about
    how it works, and the checks in one line (failures in full).
-3. Ask with AskUserQuestion: keep or change each ruling, and whether to push. The dashboard calls a quick project shipped when the
+3. Ask as a survey: keep or change each ruling, and whether to push. The dashboard calls a quick project shipped when the
    list is done, something runs it, and git is clean and pushed.

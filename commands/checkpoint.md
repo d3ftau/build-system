@@ -108,9 +108,7 @@ findings, and the next phase is planned from it.
    solving in turn) against what it saves me over its life (the manual
    step's length times how often it happens) or the mistakes it prevents.
    The chain of fixes is the warning sign. If the remaining plan rests on
-   one, the verdict is **re-plan**, not proceed with trims. If I've asked
-   whether this is over-engineered, answer from this step and say plainly
-   what was over-built, before what to keep.
+   one, the verdict is **re-plan**, not proceed with trims.
 
 7. **Can a person use what exists?** Check each screen, message and
    notification the plan lists, and a way into every table holding my data
@@ -125,8 +123,8 @@ Before you send it, run the audit as `~/.claude/commands/audit.md`'s
 "Launching it" says. Its report and questions come before your verdict, and
 a better-way or don't-build verdict from it is weighed in yours.
 
-Report only. Don't fix code or edit PLAN.md or ROADMAP.md. I read and answer this on my
-phone, so the work above is thorough and the report is short.
+Report only. Don't fix code or edit PLAN.md or ROADMAP.md. The work above is
+thorough; the report is short.
 
 **Every finding gets a fate**, and the report is sorted by fate, not by step:
 - **Fix** (`F1`, `F2`…): you recommend fixing it before the next phase.
@@ -140,8 +138,7 @@ phone, so the work above is thorough and the report is short.
 
 A finding that changes what I get, or what a later task needs, is never a
 note. These labels and the audit's `V` labels are the only numbering in the
-report. Sections and
-headings carry no numbers, so a reply like "F2 skip" can't be misread.
+report.
 
 **Write each item for someone who didn't build it.** Start with what I'd
 notice using the app, then the cause in plain words. No function, variable or
@@ -162,16 +159,10 @@ the same labels so "more on D2" has one place to look. Send it to me with
 SendUserFile if that tool is available. The chat message holds only the
 verdict and the items.
 
-**Then ask the decisions as a survey** with AskUserQuestion, after the
-message:
-- One question per decision, with my options and your recommendation first,
-  marked "(Recommended)". Each question stands alone: say what it's about
-  in it, because the dialog may hide the report.
-- One question for the fixes: "Fix F1–F3 before the next phase?", with
-  options all / none / let me pick. If I pick, ask which, multi-select.
-- At most 4 questions a call. Ask the rest in further calls.
-- The verdict is the last question: proceed, fix first or re-plan, with
-  your verdict first.
+**Then ask the decisions as a survey**, after the message: one question per
+decision; one for the fixes ("Fix F1–F3 before the next phase?": all / none /
+let me pick, then which, multi-select); the verdict last (proceed, fix first
+or re-plan).
 
 When I've answered, tick the `/checkpoint` line and write my decision under it
 in one line, with the item labels I approved. If it's proceed, tick the
