@@ -1,6 +1,6 @@
 # Enhancement: moving a project over turns the user's past solutions into constraints
 
-**Status: OPEN (P1–P3 landed 2026-12-15 in `roadmap.md`'s moving-over step and `discovery.md`'s solution test; P4 not done)** (recorded 2026-12-15, krs-one, the first /roadmap run under the
+**Status: DONE (P1–P3 landed 2026-12-15 in `roadmap.md`'s moving-over step and `discovery.md`'s solution test; P4 dropped 2026-12-21, see below)** (recorded 2026-12-15, krs-one, the first /roadmap run under the
 12-15 pipeline). Greg, on the GOAL.md draft:
 
 > *"The constraints are far too specific. Other than own hardware everything is just offering solutions about
@@ -51,7 +51,10 @@
 - **P3: Ask about the borderline ones, never recommend from a rule.** "Today's state isn't a constraint" and "a
   quote means it must hold" both misfired here, in opposite directions. Where a line could go either way, the
   question goes to the user with no "(Recommended)".
-- **P4: Consider a fresh-reader pass on the GOAL.md draft** (`audit.md`'s "is anything treated as a constraint
+- **P4 (dropped 2026-12-21, Greg: "Drop it"):** the second move-over under P1–P3 (shortlister, at its first
+  /checkpoint) turned 8 hard rules into 2 constraints, both facts about Greg's world (phone, buying in
+  Australia), with no solutions let through. Reopen with P4 if a draft again needs solutions stripped out.
+  Was: **Consider a fresh-reader pass on the GOAL.md draft** (`audit.md`'s "is anything treated as a constraint
   that I never set?"), before the user sees it, in both `discovery.md` and `roadmap.md`'s moving-over step.
 
 ## Evidence
