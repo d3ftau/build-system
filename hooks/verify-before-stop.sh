@@ -9,9 +9,9 @@
 # Detection, two conditions, both read from the transcript:
 #
 # 1. /build or /oneshot is the most recent *pipeline* command (any file in
-#    commands/ except /stuck, which happens inside a build). Not "the latest message is
-#    /build": /build pauses at ⏸ STOP tasks, so code is also written in the
-#    turn answering my reply — a plain message.
+#    commands/ except /stuck, which happens inside a build, and /guide, which isn't
+#    a build step). Not "the latest message is /build": /build pauses at ⏸ STOP
+#    tasks, so code is also written in the turn answering my reply — a plain message.
 # 2. This turn — everything after the latest real user message — used a tool
 #    that can change files. Bash counts — edits made through sed would
 #    otherwise skip the gate — so a STOP pause that read files through Bash
@@ -31,7 +31,7 @@ grep -qE '^check:' "$cwd/Makefile" || exit 0
 [ -n "$transcript" ] && [ -f "$transcript" ] || exit 0
 
 commands_dir="$(dirname "$(readlink -f "$0")")/../commands"
-pipeline=$(find "$commands_dir" -maxdepth 1 -name '*.md' ! -name 'stuck.md' -printf '%f\n' 2>/dev/null | sed 's/\.md$//' | paste -sd'|')
+pipeline=$(find "$commands_dir" -maxdepth 1 -name '*.md' ! -name 'stuck.md' ! -name 'guide.md' -printf '%f\n' 2>/dev/null | sed 's/\.md$//' | paste -sd'|')
 [ -n "$pipeline" ] || exit 0
 
 verdict=$(jq -rs --arg cmds "$pipeline" '
